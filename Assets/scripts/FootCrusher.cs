@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class FootCrusher : MonoBehaviour
+public class FootCrusher : Simulated
 {
     public Vector2 detectSize = new Vector2(1f, 0.2f);
     public float detectDistance = 6f;
@@ -18,30 +18,52 @@ public class FootCrusher : MonoBehaviour
     Vector3 startPosition;
     float restTimer;
     float fallen;
+    bool frozen;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Awake()
+    // set up start position and initial collider
+    protected override void Awake()
     {
         collider = GetComponent<Collider2D>();
         startPosition = transform.position;
+    }
+
+    // begin simulation and reset state to Waiting
+    public override void StartSimulation()
+    {
+        base.StartSimulation();
+        currentState = State.Waiting;
+        frozen = false;
+    }
+
+    // reset everything and end simulation
+    public override void StopSimulation()
+    {
+        base.StopSimulation();
+        transform.position = startPosition;
+        currentState = State.Waiting;
+        frozen = true;
+    }
+
+    // freeze if the goal is met
+    public override void OnLevelGoalMet()
+    {
+        frozen = true;
+    }
+
+    // freeze if the level is failed
+    public override void OnLevelFailed()
+    {
+        frozen = true;
     }
 
     // Update is called once per frame
     void FixedUpdate()
     {
         // keep foot in starting position and keep state in waiting if the level isn't running
-        if (!LevelManager.isRunning)
-        {
-            transform.position = startPosition;
-            currentState = State.Waiting;
-            return;
-        }
-        // if frozen after a lose condition, don't simulate anymore
-        if(Physics2D.simulationMode == SimulationMode2D.Script)
+        if (!isInSimulation || frozen)
         {
             return;
         }
-
         // switch between waiting, falling (going to crush the player), resting (foot remains where it is for a few seconds) and rising (foot goes back up)
         switch (currentState)
         {
