@@ -1,3 +1,4 @@
+// Manages level states (simulation, win conditions, etc)
 using UnityEngine;
 using UnityEngine.SceneManagement;
 

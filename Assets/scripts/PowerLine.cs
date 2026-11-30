@@ -1,3 +1,4 @@
+// Parent object script for the power line
 using NUnit.Framework;
 using UnityEngine;
 

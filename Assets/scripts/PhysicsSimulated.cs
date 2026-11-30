@@ -1,5 +1,4 @@
-// For objects that move in the level simulation
-
+// For objects that fall/move with physics in the level simulation
 using UnityEngine;
 
 public class PhysicsSimulated : Simulated

@@ -1,3 +1,4 @@
+// A rope between 2 given anchors (set with SetAnchors) that has physics in simulation
 using NUnit.Framework;
 using System.Collections.Generic;
 using UnityEngine;

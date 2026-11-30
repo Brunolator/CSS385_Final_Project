@@ -1,3 +1,5 @@
+// An anchor point that attaches to any hitbox it collides with, prioritizing physics-simulated ones,
+// and if no attachments, falls
 using NUnit.Framework;
 using System.Collections.Generic;
 using UnityEngine;

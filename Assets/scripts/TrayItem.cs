@@ -6,12 +6,12 @@ public class TrayItem : MonoBehaviour
 
     public GameObject itemSpawn;
     public Transform spawnPoint;
-    public int max = 3; 
+    public int max = 3;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
 
     int remaining;
     Button button;
-    
+
     void Awake()
     {
         // initialize button
