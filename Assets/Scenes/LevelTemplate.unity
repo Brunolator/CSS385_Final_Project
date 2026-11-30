@@ -1489,6 +1489,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: PowerLine
       objectReference: {fileID: 0}
+    - target: {fileID: 6117676888524374013, guid: 174072b3d06e41541b6f6a49109aee88, type: 3}
+      propertyPath: m_BodyType
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8875102444875697820, guid: 174072b3d06e41541b6f6a49109aee88, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

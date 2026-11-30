@@ -1647,6 +1647,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LevelManager
   winText: {fileID: 688646739}
+  loseText: {fileID: 0}
   levelName: 1-2
 --- !u!1 &1763811290
 GameObject:
@@ -1920,7 +1921,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TrayItem
   itemSpawn: {fileID: 3671101694024382145, guid: c52210db7a847064d880df2140517089, type: 3}
   spawnPoint: {fileID: 621408967}
-  max: 3
+  max: 4
 --- !u!1 &2120294905
 GameObject:
   m_ObjectHideFlags: 0
