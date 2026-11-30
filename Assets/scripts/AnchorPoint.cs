@@ -11,7 +11,6 @@ public class AnchorPoint : PhysicsSimulated
     // Filters out objects when detecting collisions
     ContactFilter2D contactFilter;
     HingeJoint2D attachmentJoint;
-    Draggable myDraggable;
 
     protected override void Awake()
     {
@@ -23,12 +22,6 @@ public class AnchorPoint : PhysicsSimulated
             // Do not try to anchor to triggers
             useTriggers = false
         };
-
-        // Get a draggable component if I have one
-        if (TryGetComponent<Draggable>(out Draggable draggable))
-        {
-            myDraggable = draggable;
-        }
 
         // Set inertia
         GetComponent<Rigidbody2D>().inertia = 0.001f;

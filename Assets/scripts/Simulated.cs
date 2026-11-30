@@ -33,6 +33,15 @@ public class Simulated : MonoBehaviour, IComparable<Simulated>
     public int CompareTo(Simulated other)
     {
         if (other == null) return 1;
-        return simulationPriority.CompareTo(other.simulationPriority);
+
+        // Sort by priority
+        int priorityComparison = simulationPriority.CompareTo(other.simulationPriority);
+        if (priorityComparison != 0)
+        {
+            return priorityComparison;
+        }
+
+        // Tie breaker because if they are the same priority, it could delete them for no reason
+        return GetEntityId().CompareTo(other.GetEntityId());
     }
 }

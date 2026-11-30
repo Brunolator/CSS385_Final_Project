@@ -1,16 +1,28 @@
+// A button that lets you spawn draggable objects into the level
+// Configurable maximum object count that displays the current number remaining
+// (negative maximum count means unlimited)
+using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.UI;
 
 public class TrayItem : MonoBehaviour
 {
-
     public GameObject itemSpawn;
     public Transform spawnPoint;
-    public int max = 3;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    public int max = 3; // negative values mean unlimited
+    private static Sprite numberCircleSprite;
+    private static int numObjectsCreated = 0;
+    private Vector2 spawnOffset = new Vector3(0.25f, -0.25f, 0f);
+    private GameObject numberCircle;
+    private int remaining;
+    private Button button;
 
-    int remaining;
-    Button button;
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
+    static void OnGameStart()
+    {
+        numberCircleSprite = Resources.Load<Sprite>("number-circle");
+        Assert.NotNull(numberCircleSprite);
+    }
 
     void Awake()
     {
@@ -22,21 +34,49 @@ public class TrayItem : MonoBehaviour
         button.onClick.AddListener(Spawn);
         // make sure button is interactable
         button.interactable = remaining > 0;
+        numObjectsCreated = 0;
+
+        if (max >= 0)
+        {
+            CreateNumberCircle();
+        }
     }
 
-    // Update is called once per frame
     void Spawn()
     {
-        // skip if spawn limit has been reached
-        if (remaining <= 0)
+        // skip if level running spawn limit has been reached
+        if (LevelManager.isRunning || (max >= 0 && remaining <= 0))
         {
+            Debug.Log(LevelManager.isRunning + " " + max + " " + remaining);
             return;
         }
-        // create new board of boardSpawn in the center 
-        GameObject board = Instantiate(itemSpawn, spawnPoint.position, spawnPoint.rotation);
+        // Spawn the new object with an offset baseed on number created
+        Vector3 currentSpawnOffset = (numObjectsCreated % 5) * spawnOffset;
+        GameObject spawned = Instantiate(itemSpawn, spawnPoint.position + currentSpawnOffset, spawnPoint.rotation);
         // reduce the amount of boards you can work with
         remaining--;
         // update display
         button.interactable = remaining > 0;
+        numObjectsCreated++;
+    }
+
+    private void CreateNumberCircle()
+    {
+        // Make the sprite with the circle
+        numberCircle = new GameObject("numberCircle-" + name);
+        // Set parent to me
+        numberCircle.transform.SetParent(transform, false);
+        // Add the sprite
+        Image image = numberCircle.AddComponent<Image>();
+        image.sprite = numberCircleSprite;
+        // Bring to corner
+        RectTransform parentRect = GetComponent<RectTransform>();
+        RectTransform spriteTransform = numberCircle.GetComponent<RectTransform>();
+        spriteTransform.position = parentRect.position;
+        spriteTransform.anchoredPosition += new Vector2(parentRect.rect.width / 2f, -parentRect.rect.height / 2f);
+        spriteTransform.sizeDelta = new Vector2(24f, 24f);
+
+        // Make the text that has the number of objects remaining
+        // TODO
     }
 }
