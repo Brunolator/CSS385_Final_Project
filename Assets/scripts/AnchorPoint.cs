@@ -72,8 +72,23 @@ public class AnchorPoint : PhysicsSimulated
     // Attempts to find an overlapping object to attach the anchor to, prioritizing physics simulated obejcts
     private void TryAttachAnchor()
     {
+        List<Collider2D> rawHits = new List<Collider2D>();
+        Physics2D.OverlapCollider(myCollider, contactFilter, rawHits);
+        // Remove all colliders from hits that are rope segments for ropes I am the collider to
         List<Collider2D> hits = new List<Collider2D>();
-        Physics2D.OverlapCollider(myCollider, contactFilter, hits);
+        for (int i = 0; i < rawHits.Count; i++)
+        {
+            if (rawHits[i].TryGetComponent<RopeSegment>(out RopeSegment ropeSegment))
+            {
+                // Check if I am one of the segment's anchors
+                GameObject[] anchors = ropeSegment.GetRope().GetAnchors();
+                if (anchors[0] == myCollider || anchors[1] == myCollider)
+                {
+                    continue;
+                }
+            }
+            hits.Add(rawHits[i]);
+        }
 
         // If no collisions do nothing
         if (hits.Count == 0)
@@ -92,7 +107,7 @@ public class AnchorPoint : PhysicsSimulated
             }
         }
 
-        // If no attachments are physics simulated but there are other ones, choose one arbitrarily
+        // If no attachments are physics simulated but there are other ones, choose one that isn't a
         Attach(hits[0]);
     }
 }

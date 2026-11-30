@@ -181,6 +181,10 @@ public class Rope : Simulated
 
         // Add a collider
         CircleCollider2D collider = segmentObject.AddComponent<CircleCollider2D>();
+
+        // Add rope segment script
+        RopeSegment segmentScript = segmentObject.AddComponent<RopeSegment>();
+        segmentScript.SetRope(this);
         collider.radius = segmentRadius;
 
         // Attach the segment to the rope using a joint
@@ -234,6 +238,12 @@ public class Rope : Simulated
 
         // Clear all segment positions
         segmentPositions.Clear();
+    }
+
+    // Returns the GameObjects that are the anchors of the rope
+    public GameObject[] GetAnchors()
+    {
+        return new GameObject[] { startAnchor.gameObject, endAnchor.gameObject };
     }
 
     // Uses complicated math stuff to get the parabola length
