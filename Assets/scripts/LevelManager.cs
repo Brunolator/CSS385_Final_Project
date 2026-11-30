@@ -1,9 +1,11 @@
+// Manages level states (simulation, win conditions, etc)
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public class LevelManager : MonoBehaviour
 {
-    Simulated[] simulatedObjects;
+    SortedSet<Simulated> simulatedObjects;
     // win text
     public GameObject winText;
     public GameObject loseText;
@@ -16,7 +18,8 @@ public class LevelManager : MonoBehaviour
     void Start()
     {
         // Get a list of all objects that are part of the simulation
-        simulatedObjects = Object.FindObjectsByType<Simulated>();
+        Simulated[] simulatedObjectArray = Object.FindObjectsByType<Simulated>();
+        simulatedObjects = new SortedSet<Simulated>(simulatedObjectArray);
         StopSimulation();
         isRunning = false;
     }
@@ -24,9 +27,12 @@ public class LevelManager : MonoBehaviour
     // Start playing the level
     public void StartSimulation()
     {
-        for (int i = 0; i < simulatedObjects.Length; i++)
+        // Re-get all simulated objects in scene, then start them
+        Simulated[] simulatedObjectArray = Object.FindObjectsByType<Simulated>();
+        simulatedObjects = new SortedSet<Simulated>(simulatedObjectArray);
+        foreach (Simulated simulatedObject in simulatedObjects)
         {
-            simulatedObjects[i].StartSimulation();
+            simulatedObject.StartSimulation();
         }
         isRunning = true;
 
@@ -35,9 +41,9 @@ public class LevelManager : MonoBehaviour
     // Stop playing the level
     public void StopSimulation()
     {
-        for (int i = 0; i < simulatedObjects.Length; i++)
+        foreach (Simulated simulatedObject in simulatedObjects)
         {
-            simulatedObjects[i].StopSimulation();
+            simulatedObject.StopSimulation();
         }
         // hide win and lose text
         if (winText != null)
@@ -75,9 +81,9 @@ public class LevelManager : MonoBehaviour
         hasWon = true;
 
         // Tell objects that the goal was met
-        for (int i = 0; i < simulatedObjects.Length; i++)
+        foreach (Simulated simulatedObject in simulatedObjects)
         {
-            simulatedObjects[i].OnLevelGoalMet();
+            simulatedObject.OnLevelGoalMet();
         }
 
         // display win text
@@ -100,9 +106,9 @@ public class LevelManager : MonoBehaviour
         hasLost = true;
 
         // Tell objects that the goal was met
-        for (int i = 0; i < simulatedObjects.Length; i++)
+        foreach (Simulated simulatedObject in simulatedObjects)
         {
-            simulatedObjects[i].OnLevelFailed();
+            simulatedObject.OnLevelFailed();
         }
 
         // display win text
@@ -112,4 +118,24 @@ public class LevelManager : MonoBehaviour
         }
         //Physics2D.simulationMode = SimulationMode2D.Script;
     }
+
+    /*public void AddSimulated(Simulated newSimulated)
+    {
+        if (isRunning)
+        {
+            Assert.True(!isRunning, "Tried to add a simulated object while the game is running");
+            return;
+        }
+        simulatedObjects.Add(newSimulated);
+    }
+
+    public void RemoveSimulated(Simulated toRemove)
+    {
+        if (isRunning)
+        {
+            Assert.True(!isRunning, "Tried to remove a simulated object while the game is running");
+            return;
+        }
+        simulatedObjects.Remove(toRemove);
+    }*/
 }

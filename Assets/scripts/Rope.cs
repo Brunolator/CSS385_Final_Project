@@ -1,3 +1,4 @@
+// A rope between 2 given anchors (set with SetAnchors) that has physics in simulation
 using NUnit.Framework;
 using System.Collections.Generic;
 using UnityEngine;
@@ -17,11 +18,13 @@ public class Rope : Simulated
     private float segmentRadius = 0.08f;
     private float segmentMass = 0.2f;
     private float linearDamping = 0.5f;
+    private float angularDamping = 0.5f;
 
     // Makes the rope visible
     private LineRenderer lineRenderer;
     // List of rope segments
     private List<Rigidbody2D> segments = new List<Rigidbody2D>();
+    private HashSet<Collider2D> segmentHash = new HashSet<Collider2D>();
     private List<HingeJoint2D> joints = new List<HingeJoint2D>();
     private List<Vector2> segmentPositions = new List<Vector2>();
     private bool wasSimulatingLastTime = false;
@@ -30,6 +33,7 @@ public class Rope : Simulated
     {
         base.Awake();
         lineRenderer = GetComponent<LineRenderer>();
+        simulationPriority = 90;
     }
 
     void Start()
@@ -105,6 +109,7 @@ public class Rope : Simulated
             GameObject segment = CreateSegment(segmentPos, previousBody, "RopeSegment_" + i, i == 0);
             Rigidbody2D segmentRB = segment.GetComponent<Rigidbody2D>();
             segments.Add(segmentRB);
+            segmentHash.Add(segmentRB.GetComponent<Collider2D>());
             previousBody = segmentRB;
         }
 
@@ -176,8 +181,7 @@ public class Rope : Simulated
         Rigidbody2D rb = segmentObject.AddComponent<Rigidbody2D>();
         rb.mass = segmentMass;
         rb.linearDamping = linearDamping;
-        rb.angularDamping = 0.5f;
-        rb.interpolation = RigidbodyInterpolation2D.Interpolate;
+        rb.angularDamping = angularDamping;
 
         // Add a collider
         CircleCollider2D collider = segmentObject.AddComponent<CircleCollider2D>();
@@ -194,19 +198,17 @@ public class Rope : Simulated
         HingeJoint2D joint = connectFrom.gameObject.AddComponent<HingeJoint2D>();
         joint.autoConfigureConnectedAnchor = false;
         joint.connectedBody = connectTo;
-
-        // Set connectedAnchor to the exact spawn offset so the rope doesn't snap/jitter on frame 1
-        if (isFirstSegment)
-        {
-            joint.anchor = connectTo.transform.InverseTransformPoint(connectTo.position);
-            joint.connectedAnchor = Vector2.zero;
-        }
-        else
-        {
-            joint.anchor = Vector2.zero;
-            joint.connectedAnchor = connectTo.transform.InverseTransformPoint(connectFrom.position);
-        }
+        joint.anchor = Vector2.zero;
+        joint.connectedAnchor = connectTo.transform.InverseTransformPoint(connectFrom.position);
+        connectTo.angularDamping = angularDamping;
+        connectTo.inertia = 0.001f;
         joints.Add(joint);
+    }
+
+    // Returns whether the rope contains the given Collider2D as a segment
+    public bool ContainsSegment(Collider2D segmentCollider)
+    {
+        return segmentHash.Contains(segmentCollider);
     }
 
     // Delete the rope by deleting all rope segments
@@ -221,6 +223,7 @@ public class Rope : Simulated
             }
         }
         segments.Clear();
+        segmentHash.Clear();
 
         // Clear all rope joints
         foreach (var joint in joints)

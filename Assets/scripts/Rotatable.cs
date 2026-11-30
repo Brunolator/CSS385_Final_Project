@@ -1,4 +1,4 @@
-// Lets player rotate objects in the level using arrow keys
+// Lets player rotate objects in the level using arrow keys (extension of draggable)
 using UnityEngine;
 using UnityEngine.InputSystem;
 
