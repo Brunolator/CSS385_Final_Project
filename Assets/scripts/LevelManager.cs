@@ -27,6 +27,9 @@ public class LevelManager : MonoBehaviour
     // Start playing the level
     public void StartSimulation()
     {
+        // Re-get all simulated objects in scene, then start them
+        Simulated[] simulatedObjectArray = Object.FindObjectsByType<Simulated>();
+        simulatedObjects = new SortedSet<Simulated>(simulatedObjectArray);
         foreach (Simulated simulatedObject in simulatedObjects)
         {
             simulatedObject.StartSimulation();
@@ -115,4 +118,24 @@ public class LevelManager : MonoBehaviour
         }
         //Physics2D.simulationMode = SimulationMode2D.Script;
     }
+
+    /*public void AddSimulated(Simulated newSimulated)
+    {
+        if (isRunning)
+        {
+            Assert.True(!isRunning, "Tried to add a simulated object while the game is running");
+            return;
+        }
+        simulatedObjects.Add(newSimulated);
+    }
+
+    public void RemoveSimulated(Simulated toRemove)
+    {
+        if (isRunning)
+        {
+            Assert.True(!isRunning, "Tried to remove a simulated object while the game is running");
+            return;
+        }
+        simulatedObjects.Remove(toRemove);
+    }*/
 }

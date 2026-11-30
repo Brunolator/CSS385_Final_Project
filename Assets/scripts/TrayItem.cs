@@ -11,6 +11,7 @@ public class TrayItem : MonoBehaviour
     public GameObject itemSpawn;
     public Transform spawnPoint;
     public int max = 3; // negative values mean unlimited
+    bool unlimited;
     private static Sprite numberCircleSprite;
     private TextMeshProUGUI numberText;
     private float numberCircleSize = 24f;
@@ -29,17 +30,21 @@ public class TrayItem : MonoBehaviour
 
     void Awake()
     {
+        unlimited = max < 0;
+        if (!unlimited)
+        {
+            // initialize the amount you can have from the max
+            remaining = max;
+        }
         // initialize button
         button = GetComponent<Button>();
-        // initialize the amount you can have from the max
-        remaining = max;
         // make sure button spawns in board when clicked
         button.onClick.AddListener(Spawn);
         // make sure button is interactable
-        button.interactable = remaining > 0;
+        button.interactable = unlimited || remaining > 0;
         numObjectsCreated = 0;
 
-        if (max >= 0)
+        if (!unlimited)
         {
             CreateNumberCircle();
         }
@@ -48,19 +53,23 @@ public class TrayItem : MonoBehaviour
     void Spawn()
     {
         // skip if level running spawn limit has been reached
-        if (LevelManager.isRunning || (max >= 0 && remaining <= 0))
+        if (LevelManager.isRunning || (!unlimited && remaining <= 0))
         {
             Debug.Log(LevelManager.isRunning + " " + max + " " + remaining);
             return;
         }
+
         // Spawn the new object with an offset baseed on number created
         Vector3 currentSpawnOffset = (numObjectsCreated % 5) * spawnOffset;
         GameObject spawned = Instantiate(itemSpawn, spawnPoint.position + currentSpawnOffset, spawnPoint.rotation);
+
         // reduce the amount of boards you can work with
-        remaining--;
-        numberText.text = remaining.ToString();
-        // update display
-        button.interactable = remaining > 0;
+        if (!unlimited)
+        {
+            remaining--;
+            numberText.text = remaining.ToString();
+            button.interactable = unlimited || remaining > 0;
+        }
         numObjectsCreated++;
     }
 
