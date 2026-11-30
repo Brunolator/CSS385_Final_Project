@@ -3,7 +3,7 @@ using UnityEngine.UI;
 
 public class TrayItem : MonoBehaviour
 {
-
+    public LevelManager lvlManager;
     public GameObject itemSpawn;
     public Transform spawnPoint;
     public int max = 3; 
@@ -27,6 +27,10 @@ public class TrayItem : MonoBehaviour
     // Update is called once per frame
     void Spawn()
     {
+        if (LevelManager.isRunning)
+        {
+            return;
+        }
         // skip if spawn limit has been reached
         if (remaining <= 0)
         {
