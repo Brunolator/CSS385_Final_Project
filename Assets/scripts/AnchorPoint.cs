@@ -1,3 +1,5 @@
+// An anchor point that attaches to any hitbox it collides with, prioritizing physics-simulated ones,
+// and if no attachments, falls
 using NUnit.Framework;
 using System.Collections.Generic;
 using UnityEngine;
@@ -9,7 +11,6 @@ public class AnchorPoint : PhysicsSimulated
     // Filters out objects when detecting collisions
     ContactFilter2D contactFilter;
     HingeJoint2D attachmentJoint;
-    Draggable myDraggable;
 
     protected override void Awake()
     {
@@ -22,11 +23,8 @@ public class AnchorPoint : PhysicsSimulated
             useTriggers = false
         };
 
-        // Get a draggable component if I have one
-        if (TryGetComponent<Draggable>(out Draggable draggable))
-        {
-            myDraggable = draggable;
-        }
+        // Set inertia
+        GetComponent<Rigidbody2D>().inertia = 0.001f;
     }
 
     public override void StartSimulation()
@@ -72,8 +70,22 @@ public class AnchorPoint : PhysicsSimulated
     // Attempts to find an overlapping object to attach the anchor to, prioritizing physics simulated obejcts
     private void TryAttachAnchor()
     {
+        List<Collider2D> rawHits = new List<Collider2D>();
+        Physics2D.OverlapCollider(myCollider, contactFilter, rawHits);
+        // Remove all colliders from hits that are rope segments for ropes I am the collider to
         List<Collider2D> hits = new List<Collider2D>();
-        Physics2D.OverlapCollider(myCollider, contactFilter, hits);
+        for (int i = 0; i < rawHits.Count; i++)
+        {
+            // If this anchor is part of a rope that contains the current segment, skip it
+            if (transform.parent != null && transform.parent.TryGetComponent<PowerLine>(out PowerLine powerLine))
+            {
+                if (powerLine.GetRope().ContainsSegment(rawHits[i]))
+                {
+                    continue;
+                }
+            }
+            hits.Add(rawHits[i]);
+        }
 
         // If no collisions do nothing
         if (hits.Count == 0)
@@ -92,7 +104,7 @@ public class AnchorPoint : PhysicsSimulated
             }
         }
 
-        // If no attachments are physics simulated but there are other ones, choose one arbitrarily
+        // If no attachments are physics simulated but there are other ones, choose one that isn't a
         Attach(hits[0]);
     }
 }

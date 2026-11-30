@@ -1,3 +1,4 @@
+// Collidable goal object for touch the goal levels
 using UnityEngine;
 
 public class Goal : Simulated

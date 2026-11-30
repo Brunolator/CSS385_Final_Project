@@ -2013,7 +2013,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TrayItem
   itemSpawn: {fileID: 3671101694024382145, guid: c52210db7a847064d880df2140517089, type: 3}
   spawnPoint: {fileID: 621408967}
-  max: 3
+  max: 4
 --- !u!1 &2120294905
 GameObject:
   m_ObjectHideFlags: 0

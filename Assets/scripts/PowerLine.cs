@@ -1,3 +1,4 @@
+// Parent object script for the power line
 using NUnit.Framework;
 using UnityEngine;
 
@@ -37,6 +38,11 @@ public class PowerLine : Simulated
         rope = gameObject.AddComponent<Rope>();
         rope.SetAnchors(anchor1RB, anchor2RB);
         rope.SetMaxRopeLength(maxRopeLength);
+    }
+
+    public Rope GetRope()
+    {
+        return rope;
     }
 
     void FixedUpdate()
