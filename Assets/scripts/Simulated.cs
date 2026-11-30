@@ -1,10 +1,13 @@
 // For objects that have behavior when the level is simulated
 
+using System;
 using UnityEngine;
 
-public class Simulated : MonoBehaviour
+public class Simulated : MonoBehaviour, IComparable<Simulated>
 {
     protected bool isInSimulation = false;
+    // Determines the order of startSimulation() and stopSimulation() calls (lower goes first)
+    protected int simulationPriority = 100;
 
     protected virtual void Awake() { }
 
@@ -25,4 +28,11 @@ public class Simulated : MonoBehaviour
 
     // Called when the level is failed
     public virtual void OnLevelFailed() { }
+
+    // Order the simulateds in ascending order
+    public int CompareTo(Simulated other)
+    {
+        if (other == null) return 1;
+        return simulationPriority.CompareTo(other.simulationPriority);
+    }
 }

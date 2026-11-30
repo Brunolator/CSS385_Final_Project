@@ -17,6 +17,11 @@ public class LevelManager : MonoBehaviour
     {
         // Get a list of all objects that are part of the simulation
         simulatedObjects = Object.FindObjectsByType<Simulated>();
+        System.Array.Sort(simulatedObjects);
+        for (int i = 0; i < simulatedObjects.Length; i++)
+        {
+            Debug.Log(simulatedObjects[i].gameObject.name);
+        }
         StopSimulation();
         isRunning = false;
     }

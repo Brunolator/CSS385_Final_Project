@@ -78,11 +78,11 @@ public class AnchorPoint : PhysicsSimulated
         List<Collider2D> hits = new List<Collider2D>();
         for (int i = 0; i < rawHits.Count; i++)
         {
-            if (rawHits[i].TryGetComponent<RopeSegment>(out RopeSegment ropeSegment))
+            Debug.Log(rawHits[i].gameObject.name);
+            // If this anchor is part of a rope that contains the current segment, skip it
+            if (transform.parent != null && transform.parent.TryGetComponent<PowerLine>(out PowerLine powerLine))
             {
-                // Check if I am one of the segment's anchors
-                GameObject[] anchors = ropeSegment.GetRope().GetAnchors();
-                if (anchors[0] == myCollider || anchors[1] == myCollider)
+                if (powerLine.GetRope().ContainsSegment(rawHits[i]))
                 {
                     continue;
                 }

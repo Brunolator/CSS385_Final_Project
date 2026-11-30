@@ -22,6 +22,7 @@ public class Rope : Simulated
     private LineRenderer lineRenderer;
     // List of rope segments
     private List<Rigidbody2D> segments = new List<Rigidbody2D>();
+    private HashSet<Collider2D> segmentHash = new HashSet<Collider2D>();
     private List<HingeJoint2D> joints = new List<HingeJoint2D>();
     private List<Vector2> segmentPositions = new List<Vector2>();
     private bool wasSimulatingLastTime = false;
@@ -30,6 +31,7 @@ public class Rope : Simulated
     {
         base.Awake();
         lineRenderer = GetComponent<LineRenderer>();
+        simulationPriority = 90;
     }
 
     void Start()
@@ -105,6 +107,7 @@ public class Rope : Simulated
             GameObject segment = CreateSegment(segmentPos, previousBody, "RopeSegment_" + i, i == 0);
             Rigidbody2D segmentRB = segment.GetComponent<Rigidbody2D>();
             segments.Add(segmentRB);
+            segmentHash.Add(segmentRB.GetComponent<Collider2D>());
             previousBody = segmentRB;
         }
 
@@ -181,10 +184,6 @@ public class Rope : Simulated
 
         // Add a collider
         CircleCollider2D collider = segmentObject.AddComponent<CircleCollider2D>();
-
-        // Add rope segment script
-        RopeSegment segmentScript = segmentObject.AddComponent<RopeSegment>();
-        segmentScript.SetRope(this);
         collider.radius = segmentRadius;
 
         // Attach the segment to the rope using a joint
@@ -213,6 +212,12 @@ public class Rope : Simulated
         joints.Add(joint);
     }
 
+    // Returns whether the rope contains the given Collider2D as a segment
+    public bool ContainsSegment(Collider2D segmentCollider)
+    {
+        return segmentHash.Contains(segmentCollider);
+    }
+
     // Delete the rope by deleting all rope segments
     public void ClearRope()
     {
@@ -225,6 +230,7 @@ public class Rope : Simulated
             }
         }
         segments.Clear();
+        segmentHash.Clear();
 
         // Clear all rope joints
         foreach (var joint in joints)
@@ -238,12 +244,6 @@ public class Rope : Simulated
 
         // Clear all segment positions
         segmentPositions.Clear();
-    }
-
-    // Returns the GameObjects that are the anchors of the rope
-    public GameObject[] GetAnchors()
-    {
-        return new GameObject[] { startAnchor.gameObject, endAnchor.gameObject };
     }
 
     // Uses complicated math stuff to get the parabola length

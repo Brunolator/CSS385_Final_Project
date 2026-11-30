@@ -39,6 +39,11 @@ public class PowerLine : Simulated
         rope.SetMaxRopeLength(maxRopeLength);
     }
 
+    public Rope GetRope()
+    {
+        return rope;
+    }
+
     void FixedUpdate()
     {
         // Cannot interfere if level is running
