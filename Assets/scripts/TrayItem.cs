@@ -2,6 +2,7 @@
 // Configurable maximum object count that displays the current number remaining
 // (negative maximum count means unlimited)
 using NUnit.Framework;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -11,6 +12,8 @@ public class TrayItem : MonoBehaviour
     public Transform spawnPoint;
     public int max = 3; // negative values mean unlimited
     private static Sprite numberCircleSprite;
+    private TextMeshProUGUI numberText;
+    private float numberCircleSize = 24f;
     private static int numObjectsCreated = 0;
     private Vector2 spawnOffset = new Vector3(0.25f, -0.25f, 0f);
     private GameObject numberCircle;
@@ -55,6 +58,7 @@ public class TrayItem : MonoBehaviour
         GameObject spawned = Instantiate(itemSpawn, spawnPoint.position + currentSpawnOffset, spawnPoint.rotation);
         // reduce the amount of boards you can work with
         remaining--;
+        numberText.text = remaining.ToString();
         // update display
         button.interactable = remaining > 0;
         numObjectsCreated++;
@@ -73,10 +77,16 @@ public class TrayItem : MonoBehaviour
         RectTransform parentRect = GetComponent<RectTransform>();
         RectTransform spriteTransform = numberCircle.GetComponent<RectTransform>();
         spriteTransform.position = parentRect.position;
-        spriteTransform.anchoredPosition += new Vector2(parentRect.rect.width / 2f, -parentRect.rect.height / 2f);
-        spriteTransform.sizeDelta = new Vector2(24f, 24f);
+        spriteTransform.anchoredPosition += new Vector2(parentRect.rect.width / 2f - numberCircleSize / 4, -parentRect.rect.height / 2f + numberCircleSize / 4);
+        spriteTransform.sizeDelta = new Vector2(numberCircleSize, numberCircleSize);
 
         // Make the text that has the number of objects remaining
-        // TODO
+        GameObject numberTextObj = new GameObject("numberText-" + name);
+        numberTextObj.transform.SetParent(numberCircle.transform, false);
+        numberText = numberTextObj.AddComponent<TextMeshProUGUI>();
+        numberText.text = remaining.ToString();
+        numberText.fontSize = 16f;
+        numberText.color = Color.black;
+        numberText.alignment = TextAlignmentOptions.Center;
     }
 }
