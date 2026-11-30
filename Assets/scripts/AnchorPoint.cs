@@ -27,6 +27,9 @@ public class AnchorPoint : PhysicsSimulated
         {
             myDraggable = draggable;
         }
+
+        // Set inertia
+        GetComponent<Rigidbody2D>().inertia = 0.001f;
     }
 
     public override void StartSimulation()
@@ -78,7 +81,6 @@ public class AnchorPoint : PhysicsSimulated
         List<Collider2D> hits = new List<Collider2D>();
         for (int i = 0; i < rawHits.Count; i++)
         {
-            Debug.Log(rawHits[i].gameObject.name);
             // If this anchor is part of a rope that contains the current segment, skip it
             if (transform.parent != null && transform.parent.TryGetComponent<PowerLine>(out PowerLine powerLine))
             {
