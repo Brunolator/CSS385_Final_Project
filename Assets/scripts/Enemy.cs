@@ -7,7 +7,7 @@ public class Enemy : Simulated
 
     protected bool dead;
 
-    SpriteRenderer sprite;
+    protected SpriteRenderer sprite;
     Color originalColor;
 
     protected override void Awake()

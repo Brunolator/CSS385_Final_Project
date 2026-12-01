@@ -40,6 +40,7 @@ public class StandardPest : Enemy
         frozen = false;
     }
 
+    // reset player object status
     public override void StopSimulation()
     {
         base.StopSimulation();
@@ -49,6 +50,7 @@ public class StandardPest : Enemy
         frozen = false;
     }
 
+    // freeze player 
     public override void OnLevelGoalMet()
     {
         frozen = true;
@@ -61,6 +63,7 @@ public class StandardPest : Enemy
 
     void FixedUpdate()
     {
+        // don't update player state if not simulating, level already over or player object is disabled
         if(!isInSimulation || frozen || dead)
         {
             return;
@@ -79,6 +82,7 @@ public class StandardPest : Enemy
                 if(player != null)
                 {
                     float dir = player.transform.position.x - transform.position.x;
+                    
                     if(dir < 0)
                     {
                         lungeDirection = -1f;
@@ -92,7 +96,10 @@ public class StandardPest : Enemy
                 }
                 break;
             case State.Windup:
+                // change direction and count down windup timer before lunging
+                sprite.flipX = lungeDirection == 1f;
                 windupTimer -= Time.fixedDeltaTime;
+                // if timer is finished, start lunging
                 if(windupTimer <= 0f)
                 {
                     lunged = 0f;
@@ -100,10 +107,13 @@ public class StandardPest : Enemy
                 }
                 break;
             case State.Lunging:
+                // lunge
                 Lunge();
                 break;
             case State.Recovering:
+                // return back to start position
                 transform.position = Vector3.MoveTowards(transform.position, startPosition, returnSpeed * Time.fixedDeltaTime);
+                // when back at start position, start idling again
                 if(transform.position == startPosition)
                 {
                     currentState = State.Idle;
@@ -122,15 +132,18 @@ public class StandardPest : Enemy
         RaycastHit2D[] hits = Physics2D.BoxCastAll(collider.bounds.center, collider.bounds.size, 0f, direction, step);
         foreach (RaycastHit2D hit in hits)
         {
+            // skip this object in detection
             if(hit.collider == collider)
             {
                 continue;
             }
+            // skip any passable objects
             if (hit.collider.isTrigger)
             {
                 continue;
             }
 
+            // calculate distance to object
             transform.position += (Vector3) (direction * hit.distance);
 
             if(hit.collider.GetComponentInParent<Walking>() != null)
@@ -140,26 +153,32 @@ public class StandardPest : Enemy
             StartRecovering();
             return;
         }
-
+        // move the position by a little bit (step)
         transform.position += (Vector3)(direction * step);
         lunged += step;
+        // stop moving if lunged far enough, begin recovering
         if(lunged >= lungeDistance)
         {
             StartRecovering();
         }
     }
 
+    // transition to recovering state, intialize cooldown timer
     void StartRecovering()
     {
+        // flip when going back
+        sprite.flipX = !sprite.flipX;
         cooldownTimer = cooldownTime;
         currentState = State.Recovering;
     }
 
+    // return walking script attached to the player (used to help find parent later)
     Walking FindPlayerInRange()
     {
         Vector2 size = new Vector2(detectRange * 2f, detectHeight);
+        // find nearby collision objects
         Collider2D[] nearby = Physics2D.OverlapBoxAll(collider.bounds.center, size, 0f);
-
+        // cycle through colliders till player is found
         foreach (Collider2D c in nearby)
         {
             if(c == collider || c.isTrigger)
