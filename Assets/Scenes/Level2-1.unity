@@ -171,10 +171,34 @@ PrefabInstance:
       propertyPath: m_Name
       value: Foot
       objectReference: {fileID: 0}
+    - target: {fileID: 6336709745858938560, guid: a0184d8ad2e57452297e085b2df3c1ab, type: 3}
+      propertyPath: m_SpriteTilingProperty.newSize.x
+      value: 1.04
+      objectReference: {fileID: 0}
+    - target: {fileID: 6336709745858938560, guid: a0184d8ad2e57452297e085b2df3c1ab, type: 3}
+      propertyPath: m_SpriteTilingProperty.newSize.y
+      value: 1.07
+      objectReference: {fileID: 0}
     - target: {fileID: 7523437625174757091, guid: a0184d8ad2e57452297e085b2df3c1ab, type: 3}
       propertyPath: lvlManager
       value: 
       objectReference: {fileID: 1658436171}
+    - target: {fileID: 8752879975813224758, guid: a0184d8ad2e57452297e085b2df3c1ab, type: 3}
+      propertyPath: m_Size.x
+      value: 1.04
+      objectReference: {fileID: 0}
+    - target: {fileID: 8752879975813224758, guid: a0184d8ad2e57452297e085b2df3c1ab, type: 3}
+      propertyPath: m_Size.y
+      value: 1.07
+      objectReference: {fileID: 0}
+    - target: {fileID: 8752879975813224758, guid: a0184d8ad2e57452297e085b2df3c1ab, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 3273718621795468251, guid: ac5dbf31ea92043fdb7615258c02b889, type: 3}
+    - target: {fileID: 8752879975813224758, guid: a0184d8ad2e57452297e085b2df3c1ab, type: 3}
+      propertyPath: m_WasSpriteAssigned
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1419,7 +1443,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: -10
   m_MaskInteraction: 0
-  m_Sprite: {fileID: -1656166294940094332, guid: dee3f52fdcfa349828f106ffaaff5a02, type: 3}
+  m_Sprite: {fileID: 7099607018252260187, guid: ed318d704f7234d69bffe87b744cad80, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -2477,6 +2501,14 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 1868611195115267403, guid: 535a0c74d1b7247d4a7998573e78e00d, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1868611195115267403, guid: 535a0c74d1b7247d4a7998573e78e00d, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1868611195115267403, guid: 535a0c74d1b7247d4a7998573e78e00d, type: 3}
       propertyPath: m_LocalPosition.x
       value: 1.9
       objectReference: {fileID: 0}
@@ -2516,6 +2548,18 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2575760594552375836, guid: 535a0c74d1b7247d4a7998573e78e00d, type: 3}
+      propertyPath: m_Size.x
+      value: 0.7
+      objectReference: {fileID: 0}
+    - target: {fileID: 2575760594552375836, guid: 535a0c74d1b7247d4a7998573e78e00d, type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.x
+      value: 1.33
+      objectReference: {fileID: 0}
+    - target: {fileID: 2575760594552375836, guid: 535a0c74d1b7247d4a7998573e78e00d, type: 3}
+      propertyPath: m_SpriteTilingProperty.oldSize.y
+      value: 1.23
+      objectReference: {fileID: 0}
     - target: {fileID: 2943479443792136024, guid: 535a0c74d1b7247d4a7998573e78e00d, type: 3}
       propertyPath: lvlManager
       value: 
@@ -2524,6 +2568,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Pest
       objectReference: {fileID: 0}
+    - target: {fileID: 8943743115725075449, guid: 535a0c74d1b7247d4a7998573e78e00d, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: -1419827946611387214, guid: 853a1ec83a92c40b19adb37b5458b8bc, type: 3}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
