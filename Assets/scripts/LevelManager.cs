@@ -43,6 +43,7 @@ public class LevelManager : MonoBehaviour
     {
         foreach (Simulated simulatedObject in simulatedObjects)
         {
+            simulatedObject.gameObject.SetActive(true); // Respawn all dead objects
             simulatedObject.StopSimulation();
         }
         // hide win and lose text

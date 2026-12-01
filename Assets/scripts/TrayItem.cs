@@ -55,7 +55,6 @@ public class TrayItem : MonoBehaviour
         // skip if level running spawn limit has been reached
         if (LevelManager.isRunning || (!unlimited && remaining <= 0))
         {
-            Debug.Log(LevelManager.isRunning + " " + max + " " + remaining);
             return;
         }
 
