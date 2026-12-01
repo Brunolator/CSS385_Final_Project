@@ -57,6 +57,8 @@ public class LevelManager : MonoBehaviour
         isRunning = false;
         hasWon = false;
         hasLost = false;
+        Physics2D.simulationMode = SimulationMode2D.FixedUpdate;
+        Physics2D.SyncTransforms();
     }
 
     // Switch to the main menu
@@ -116,7 +118,7 @@ public class LevelManager : MonoBehaviour
         {
             loseText.SetActive(true);
         }
-        //Physics2D.simulationMode = SimulationMode2D.Script;
+        Physics2D.simulationMode = SimulationMode2D.Script;
     }
 
     /*public void AddSimulated(Simulated newSimulated)
