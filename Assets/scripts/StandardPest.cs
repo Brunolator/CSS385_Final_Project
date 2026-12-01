@@ -23,6 +23,7 @@ public class StandardPest : Enemy
     float lungeDirection;
     bool frozen;
 
+    // initialize collider and start position
     protected override void Awake()
     {
         base.Awake();
@@ -30,6 +31,7 @@ public class StandardPest : Enemy
         startPosition = transform.position;
     }
 
+    // set initial pest state to idle
     public override void StartSimulation()
     {
         base.StartSimulation();
