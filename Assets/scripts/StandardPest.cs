@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class StandardPest : Simulated
+public class StandardPest : Enemy
 {
     public LevelManager lvlManager;
     public float detectRange = 6f;
@@ -59,7 +59,7 @@ public class StandardPest : Simulated
 
     void FixedUpdate()
     {
-        if(!isInSimulation || frozen)
+        if(!isInSimulation || frozen || dead)
         {
             return;
         }
