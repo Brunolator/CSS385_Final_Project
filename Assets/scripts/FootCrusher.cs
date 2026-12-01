@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class FootCrusher : Simulated
+public class FootCrusher : Enemy
 {
     public Vector2 detectSize = new Vector2(1f, 0.2f);
     public float detectDistance = 6f;
@@ -23,6 +23,7 @@ public class FootCrusher : Simulated
     // set up start position and initial collider
     protected override void Awake()
     {
+        base.Awake();
         collider = GetComponent<Collider2D>();
         startPosition = transform.position;
     }
@@ -60,7 +61,7 @@ public class FootCrusher : Simulated
     void FixedUpdate()
     {
         // keep foot in starting position and keep state in waiting if the level isn't running
-        if (!isInSimulation || frozen)
+        if (!isInSimulation || frozen || dead)
         {
             return;
         }
