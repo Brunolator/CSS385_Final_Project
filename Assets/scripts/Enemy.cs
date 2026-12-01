@@ -5,16 +5,19 @@ public class Enemy : Simulated
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
 
+    public float detectRange;
+    public float detectHeight;
     protected bool dead;
-
-    SpriteRenderer sprite;
-    Color originalColor;
+    protected SpriteRenderer sprite;
+    protected Color originalColor;
+    protected Collider2D collider;
 
     protected override void Awake()
     {
         base.Awake();
+        collider = GetComponent<Collider2D>();
         sprite = GetComponentInChildren<SpriteRenderer>();
-        if(sprite != null)
+        if (sprite != null)
         {
             originalColor = sprite.color;
         }
@@ -24,13 +27,11 @@ public class Enemy : Simulated
     {
         base.StopSimulation();
         dead = false;
-        if(sprite != null)
+        if (sprite != null)
         {
             sprite.color = originalColor;
         }
     }
-
-    
 
     public void Disable()
     {
@@ -39,9 +40,30 @@ public class Enemy : Simulated
             return;
         }
         dead = true;
-        if(sprite != null)
+        if (sprite != null)
         {
             sprite.color = Color.red;
         }
+    }
+
+    // Returns any walking objects in the given detection range
+    protected Walking FindPlayerInRange()
+    {
+        Vector2 size = new Vector2(detectRange * 2f, detectHeight);
+        Collider2D[] nearby = Physics2D.OverlapBoxAll(collider.bounds.center, size, 0f);
+
+        foreach (Collider2D c in nearby)
+        {
+            if (c == collider || c.isTrigger)
+            {
+                continue;
+            }
+            if (c.GetComponentInParent<Walking>() != null)
+            {
+                return c.GetComponentInParent<Walking>();
+            }
+        }
+
+        return null;
     }
 }
