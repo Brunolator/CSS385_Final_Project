@@ -16,8 +16,8 @@ public class ThrowingEnemy : Enemy
 
     void Start()
     {
-        startPosition = transform.position;
         currentState = State.Idle;
+        startPosition = transform.position;
 
         CreateProjectile(); // Create the projectile
     }
@@ -25,6 +25,7 @@ public class ThrowingEnemy : Enemy
     public override void StartSimulation()
     {
         base.StartSimulation();
+        startPosition = transform.position;
         currentState = State.Idle;
         timeStartedCharging = Time.time;
     }
@@ -43,7 +44,7 @@ public class ThrowingEnemy : Enemy
         if (firstUpdate)
         {
             firstUpdate = false;
-            projectileObj.GetComponent<Rigidbody2D>().MovePosition((Vector2)transform.position);
+            projectileScript.Teleport((Vector2)transform.position);
         }
 
         // Do nothing if not simulating
