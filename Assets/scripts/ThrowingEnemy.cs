@@ -101,6 +101,7 @@ public class ThrowingEnemy : Enemy
             {
                 currentState = State.Charging;
                 timeStartedCharging = Time.time;
+                projectileScript.Teleport((Vector2)transform.position);
             }
         }
     }
