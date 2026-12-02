@@ -4,6 +4,7 @@ using UnityEngine;
 public class PhysicsSimulated : Simulated
 {
     protected Rigidbody2D body;
+    protected Collider2D myCollider;
     protected Vector2 startPosition;
     protected Quaternion startRotation;
     public bool freezeRotation;
@@ -14,6 +15,7 @@ public class PhysicsSimulated : Simulated
 
         // get object components and starting position
         body = GetComponent<Rigidbody2D>();
+        myCollider = GetComponent<Collider2D>();
         body.bodyType = RigidbodyType2D.Kinematic;
         startPosition = transform.position;
         body.freezeRotation = freezeRotation;
