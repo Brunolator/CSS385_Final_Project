@@ -7,7 +7,6 @@ using UnityEngine;
 public class AnchorPoint : PhysicsSimulated
 {
     Collider2D attachedTo;
-    Collider2D myCollider;
     // Filters out objects when detecting collisions
     ContactFilter2D contactFilter;
     HingeJoint2D attachmentJoint;
@@ -16,7 +15,6 @@ public class AnchorPoint : PhysicsSimulated
     {
         base.Awake();
 
-        myCollider = GetComponent<Collider2D>();
         contactFilter = new ContactFilter2D
         {
             // Do not try to anchor to triggers

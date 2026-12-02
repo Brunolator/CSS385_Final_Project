@@ -47,11 +47,13 @@ public class Enemy : Simulated
     }
 
     // Returns any walking objects in the given detection range
+    // return walking script attached to the player (used to help find parent later)
     protected Walking FindPlayerInRange()
     {
         Vector2 size = new Vector2(detectRange * 2f, detectHeight);
+        // find nearby collision objects
         Collider2D[] nearby = Physics2D.OverlapBoxAll(collider.bounds.center, size, 0f);
-
+        // cycle through colliders till player is found
         foreach (Collider2D c in nearby)
         {
             if (c == collider || c.isTrigger)
