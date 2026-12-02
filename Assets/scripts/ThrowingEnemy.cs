@@ -58,7 +58,20 @@ public class ThrowingEnemy : Enemy
             currentState = State.Unarmed;
         }
 
-        if (currentState == State.Charging)
+        if (currentState == State.Idle)
+        {
+            // Waiting for a player to come near
+
+            // If in range of player, target them
+            targetedPlayer = FindPlayerInRange();
+            if (targetedPlayer != null)
+            {
+                currentState = State.Charging;
+                timeStartedCharging = Time.time;
+                projectileScript.Teleport((Vector2)transform.position);
+            }
+        }
+        else if (currentState == State.Charging)
         {
             // Has projectile, charging to throw
 
@@ -89,19 +102,6 @@ public class ThrowingEnemy : Enemy
             if (collider.IsTouching(projectileTrigger))
             {
                 currentState = State.Idle;
-            }
-        }
-        else if (currentState == State.Idle)
-        {
-            // Waiting for a player to come near
-
-            // If in range of player, target them
-            targetedPlayer = FindPlayerInRange();
-            if (targetedPlayer != null)
-            {
-                currentState = State.Charging;
-                timeStartedCharging = Time.time;
-                projectileScript.Teleport((Vector2)transform.position);
             }
         }
     }
