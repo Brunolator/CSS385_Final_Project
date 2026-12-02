@@ -16,8 +16,8 @@ public class ThrowingEnemy : Enemy
 
     void Start()
     {
-        startPosition = transform.position;
         currentState = State.Idle;
+        startPosition = transform.position;
 
         CreateProjectile(); // Create the projectile
     }
@@ -25,6 +25,7 @@ public class ThrowingEnemy : Enemy
     public override void StartSimulation()
     {
         base.StartSimulation();
+        startPosition = transform.position;
         currentState = State.Idle;
         timeStartedCharging = Time.time;
     }
@@ -43,7 +44,7 @@ public class ThrowingEnemy : Enemy
         if (firstUpdate)
         {
             firstUpdate = false;
-            projectileObj.GetComponent<Rigidbody2D>().MovePosition((Vector2)transform.position);
+            projectileScript.Teleport((Vector2)transform.position);
         }
 
         // Do nothing if not simulating
@@ -58,7 +59,20 @@ public class ThrowingEnemy : Enemy
             currentState = State.Unarmed;
         }
 
-        if (currentState == State.Charging)
+        if (currentState == State.Idle)
+        {
+            // Waiting for a player to come near
+
+            // If in range of player, target them
+            targetedPlayer = FindPlayerInRange();
+            if (targetedPlayer != null)
+            {
+                currentState = State.Charging;
+                timeStartedCharging = Time.time;
+                projectileScript.Teleport((Vector2)transform.position);
+            }
+        }
+        else if (currentState == State.Charging)
         {
             // Has projectile, charging to throw
 
@@ -89,19 +103,6 @@ public class ThrowingEnemy : Enemy
             if (collider.IsTouching(projectileTrigger))
             {
                 currentState = State.Idle;
-            }
-        }
-        else if (currentState == State.Idle)
-        {
-            // Waiting for a player to come near
-
-            // If in range of player, target them
-            targetedPlayer = FindPlayerInRange();
-            if (targetedPlayer != null)
-            {
-                currentState = State.Charging;
-                timeStartedCharging = Time.time;
-                projectileScript.Teleport((Vector2)transform.position);
             }
         }
     }

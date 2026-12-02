@@ -34,37 +34,39 @@ public class LevelNode : MonoBehaviour
         {
             Refresh();
         }
-        if(prereq != null)
+        if (prereq != null)
         {
             Debug.Log(prereq.levelName);
         }
-        if ((levelName == "1-1")|| ((prereq != null) && SaveManager.IsCompleted(prereq.levelName)))
+        if ((levelName == "1-1") || ((prereq != null) && SaveManager.IsCompleted(prereq.levelName)))
         {
-             // Load the scene if it exists
+            // Load the scene if it exists
             SceneManager.LoadScene("Level" + levelName);
         }
-       
+
     }
 
     // updates flag colors
     public void Refresh()
     {
-        if ((prereq == null && levelName != "1-1")|| (prereq != null && !SaveManager.IsCompleted(prereq.levelName)))
+        // Level is locked if it has no prereq (unless 1-1) or if its prereq is not completed
+        if ((prereq == null && levelName != "1-1") || (prereq != null && !SaveManager.IsCompleted(prereq.levelName)))
         {
             lockedFlag.SetActive(true);
             notClearFlag.SetActive(false);
             clearFlag.SetActive(false);
-        } else if (!isCompleted)
+        }
+        else if (!isCompleted)
         {
             lockedFlag.SetActive(false);
             notClearFlag.SetActive(true);
             clearFlag.SetActive(false);
-        } else
+        }
+        else
         {
             lockedFlag.SetActive(false);
             notClearFlag.SetActive(false);
             clearFlag.SetActive(true);
         }
-        
     }
 }

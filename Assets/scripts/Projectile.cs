@@ -30,6 +30,7 @@ public class Projectile : PhysicsSimulated
         body.bodyType = RigidbodyType2D.Kinematic;
     }
 
+    // Send myself on a curve that hits the current location of the given object
     public void LaunchTowardsObject(GameObject other)
     {
         // Calculate the path that will land on other
@@ -43,6 +44,7 @@ public class Projectile : PhysicsSimulated
         body.linearVelocity = new Vector2(vx, vy);
     }
 
+    // Turn off all collisions and slowly move towards the given object until reached
     public void GoTowardsObject(GameObject other)
     {
         goingTowardsCollider = other.GetComponent<Collider2D>();
