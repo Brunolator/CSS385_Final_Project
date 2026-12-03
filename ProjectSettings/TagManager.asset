@@ -42,7 +42,10 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
-  - name: Throwing Projectile
+  - name: LevelObject
+    uniqueID: 3774471195
+    locked: 0
+  - name: ThrowingProjectile
     uniqueID: 3896473891
     locked: 0
   - name: Anchor

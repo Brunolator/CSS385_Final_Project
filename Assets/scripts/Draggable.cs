@@ -4,10 +4,11 @@ using UnityEngine.InputSystem;
 
 public class Draggable : MonoBehaviour
 {
-    protected Rigidbody2D rigidbody;
-    SpriteRenderer spriteRenderer;
-    private Color defaultColor;
     public Color selectColor;
+    protected Rigidbody2D rigidbody;
+    private TrayItem whoSpawnedMe;
+    private SpriteRenderer spriteRenderer;
+    private Color defaultColor;
     protected static Draggable currentlySelected; // One selected draggable at a time
     private static int lastFrameSetSelected = -1;
     Vector3 clickOffset; // Offset of mouse click and object coordinates
@@ -65,6 +66,14 @@ public class Draggable : MonoBehaviour
             }
         }
 
+        // If selected and backspace is held, delete my object's root object
+        if (IsSelected() && Keyboard.current.backspaceKey.isPressed)
+        {
+            // Even if there are other draggables in the root, only this one needs to call OnSpawnedObjectDeleted
+            whoSpawnedMe.OnSpawnedObjectDeleted();
+            Destroy(transform.root.gameObject);
+        }
+
         // if dragging is active and left click is being held, change board positions
         if (this == currentlySelected && Mouse.current.leftButton.isPressed)
         {
@@ -113,6 +122,11 @@ public class Draggable : MonoBehaviour
     public static bool SomethingIsBeingDragged()
     {
         return currentlySelected != null && currentlySelected.IsBeingDragged();
+    }
+
+    public void SetWhoSpawnedMe(TrayItem spawner)
+    {
+        whoSpawnedMe = spawner;
     }
 
     // select 1 board based on mouse coordinates

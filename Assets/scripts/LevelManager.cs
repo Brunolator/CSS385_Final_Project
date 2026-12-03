@@ -6,8 +6,8 @@ using UnityEngine.SceneManagement;
 public class LevelManager : MonoBehaviour
 {
     SortedSet<Simulated> simulatedObjects;
-    public GameObject winText;
-    public GameObject loseText;
+    public GameObject winScreen;
+    public GameObject loseScreen;
     public static bool isRunning { get; private set; }
     public static bool hasWon = false;
     public static bool hasLost = false;
@@ -46,13 +46,13 @@ public class LevelManager : MonoBehaviour
             simulatedObject.StopSimulation();
         }
         // hide win and lose text
-        if (winText != null)
+        if (winScreen != null)
         {
-            winText.SetActive(false);
+            winScreen.SetActive(false);
         }
-        if (loseText != null)
+        if (loseScreen != null)
         {
-            loseText.SetActive(false);
+            loseScreen.SetActive(false);
         }
         isRunning = false;
         hasWon = false;
@@ -89,9 +89,9 @@ public class LevelManager : MonoBehaviour
         }
 
         // display win text
-        if (winText != null)
+        if (winScreen != null)
         {
-            winText.SetActive(true);
+            winScreen.SetActive(true);
         }
         if (levelName != null)
         {
@@ -114,30 +114,10 @@ public class LevelManager : MonoBehaviour
         }
 
         // display lose text
-        if (loseText != null)
+        if (loseScreen != null)
         {
-            loseText.SetActive(true);
+            loseScreen.SetActive(true);
         }
         //Physics2D.simulationMode = SimulationMode2D.Script;
     }
-
-    /*public void AddSimulated(Simulated newSimulated)
-    {
-        if (isRunning)
-        {
-            Assert.True(!isRunning, "Tried to add a simulated object while the game is running");
-            return;
-        }
-        simulatedObjects.Add(newSimulated);
-    }
-
-    public void RemoveSimulated(Simulated toRemove)
-    {
-        if (isRunning)
-        {
-            Assert.True(!isRunning, "Tried to remove a simulated object while the game is running");
-            return;
-        }
-        simulatedObjects.Remove(toRemove);
-    }*/
 }
