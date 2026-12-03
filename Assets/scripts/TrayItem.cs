@@ -10,11 +10,13 @@ public class TrayItem : MonoBehaviour
 {
     public GameObject itemSpawn;
     public Transform spawnPoint;
+    public string spawnedObjectName;
     public int max = 3; // negative values mean unlimited
     bool unlimited;
     private static Sprite numberCircleSprite;
-    private TextMeshProUGUI numberText;
     private float numberCircleSize = 40f;
+    private TextMeshProUGUI numberText;
+    private float nameTextSize = 28f;
     private static int numObjectsCreated = 0;
     private Vector2 spawnOffset = new Vector3(0.25f, -0.25f, 0f);
     private GameObject numberCircle;
@@ -44,6 +46,10 @@ public class TrayItem : MonoBehaviour
         button.interactable = unlimited || remaining > 0;
         numObjectsCreated = 0;
 
+        if (name != null)
+        {
+            CreateName();
+        }
         if (!unlimited)
         {
             CreateNumberCircle();
@@ -70,6 +76,18 @@ public class TrayItem : MonoBehaviour
             button.interactable = unlimited || remaining > 0;
         }
         numObjectsCreated++;
+    }
+
+    private void CreateName()
+    {
+        GameObject nameTextObj = new GameObject("nameText-" + name);
+        nameTextObj.transform.SetParent(transform, false);
+        nameTextObj.transform.localPosition -= new Vector3(0f, GetComponent<RectTransform>().rect.height / 2 + 20f);
+        TextMeshProUGUI nameText = nameTextObj.AddComponent<TextMeshProUGUI>();
+        nameText.text = spawnedObjectName;
+        nameText.fontSize = nameTextSize;
+        nameText.color = Color.white;
+        nameText.alignment = TextAlignmentOptions.Center;
     }
 
     private void CreateNumberCircle()
