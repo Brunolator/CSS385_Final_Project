@@ -6,7 +6,6 @@ using UnityEngine.SceneManagement;
 public class LevelManager : MonoBehaviour
 {
     SortedSet<Simulated> simulatedObjects;
-    // win text
     public GameObject winText;
     public GameObject loseText;
     public static bool isRunning { get; private set; }
