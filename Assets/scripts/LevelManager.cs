@@ -107,18 +107,18 @@ public class LevelManager : MonoBehaviour
         }
         hasLost = true;
 
-        // Tell objects that the goal was met
+        // Tell objects that the goal was failed
         foreach (Simulated simulatedObject in simulatedObjects)
         {
             simulatedObject.OnLevelFailed();
         }
 
-        // display win text
+        // display lose text
         if (loseText != null)
         {
             loseText.SetActive(true);
         }
-        Physics2D.simulationMode = SimulationMode2D.Script;
+        //Physics2D.simulationMode = SimulationMode2D.Script;
     }
 
     /*public void AddSimulated(Simulated newSimulated)

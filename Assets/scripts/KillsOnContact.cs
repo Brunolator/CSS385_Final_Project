@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class SpikeTrap : MonoBehaviour
+public class KillsOnContact : MonoBehaviour
 {
     LevelManager lvlManager;
     bool triggered;
@@ -18,9 +18,8 @@ public class SpikeTrap : MonoBehaviour
             return;
         }
         // disable enemy that hits trap
-        if (other.GetComponentInParent<Enemy>() != null)
+        if (other.TryGetComponent<Enemy>(out Enemy enemy))
         {
-            Enemy enemy = other.GetComponentInParent<Enemy>();
             enemy.Disable();
             return;
         }
