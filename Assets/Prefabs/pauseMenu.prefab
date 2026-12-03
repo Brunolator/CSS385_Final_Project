@@ -57,7 +57,7 @@ MonoBehaviour:
     textColor: {r: 1, g: 1, b: 1, a: 1}
     panelColor: {r: 0.23584908, g: 0.23584908, b: 0.23584908, a: 0.8627451}
     buttonOutlineColor: {r: 0, g: 0, b: 0, a: 1}
-    panelOutlineColor: {r: 0, g: 0, b: 0, a: 1}
+    panelOutlineColor: {r: 0, g: 0, b: 0, a: 0.8627451}
   - title: Pause
     resumeLabel: Resume
     restartLabel: Restart
@@ -68,7 +68,7 @@ MonoBehaviour:
     textColor: {r: 0.8160377, g: 0.9005078, b: 1, a: 1}
     panelColor: {r: 0.17254902, g: 0.36967477, b: 0.7176471, a: 0.8627451}
     buttonOutlineColor: {r: 0.30962977, g: 0.4746019, b: 0.9245283, a: 1}
-    panelOutlineColor: {r: 0, g: 0, b: 0, a: 1}
+    panelOutlineColor: {r: 0.11792453, g: 0.14213724, b: 0.4716981, a: 0.8627451}
   - title: Pause
     resumeLabel: Resume
     restartLabel: Restart
@@ -78,8 +78,8 @@ MonoBehaviour:
     buttonColor: {r: 0.15263441, g: 0.6603774, b: 0.20569327, a: 1}
     textColor: {r: 0.6019216, g: 1, b: 0.5990566, a: 1}
     panelColor: {r: 0.111739054, g: 0.2924528, b: 0.15110275, a: 0.8627451}
-    buttonOutlineColor: {r: 0, g: 0, b: 0, a: 1}
-    panelOutlineColor: {r: 0, g: 0, b: 0, a: 1}
+    buttonOutlineColor: {r: 0.014017452, g: 0.4245283, b: 0.014017477, a: 1}
+    panelOutlineColor: {r: 0.0007564989, g: 0.16037738, b: 0.0007565084, a: 0.8627451}
   - title: Pause
     resumeLabel: Resume
     restartLabel: Restart
@@ -89,19 +89,19 @@ MonoBehaviour:
     buttonColor: {r: 0.9433962, g: 0.63521975, b: 0.33374867, a: 1}
     textColor: {r: 1, g: 0.9589921, b: 0.9009434, a: 1}
     panelColor: {r: 0.6509434, g: 0.34636474, b: 0.21800464, a: 0.8627451}
-    buttonOutlineColor: {r: 0, g: 0, b: 0, a: 1}
-    panelOutlineColor: {r: 0, g: 0, b: 0, a: 1}
+    buttonOutlineColor: {r: 0.8113208, g: 0.44457707, b: 0.08802067, a: 1}
+    panelOutlineColor: {r: 0.2735849, g: 0.12377995, b: 0.01677644, a: 0.8627451}
   - title: Pause
     resumeLabel: Resume
     restartLabel: Restart
     selectLabel: Level Select
     exitLabel: Exit to Desktop
     buttonSprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
-    buttonColor: {r: 0, g: 0.4627451, b: 0.015686275, a: 1}
-    textColor: {r: 0.64705884, g: 0.8235294, b: 1, a: 1}
-    panelColor: {r: 0.58431375, g: 0.4392157, b: 0.25490198, a: 0.8627451}
-    buttonOutlineColor: {r: 0, g: 0, b: 0, a: 1}
-    panelOutlineColor: {r: 0, g: 0, b: 0, a: 1}
+    buttonColor: {r: 0.1882353, g: 0.682353, b: 0.7490196, a: 1}
+    textColor: {r: 0.8820755, g: 0.9868973, b: 1, a: 1}
+    panelColor: {r: 0.022516914, g: 0.4339623, b: 0.4339623, a: 0.8627451}
+    buttonOutlineColor: {r: 0.13519046, g: 0.53144294, b: 0.5849056, a: 1}
+    panelOutlineColor: {r: 0, g: 0.24528301, b: 0.24528301, a: 0.8627451}
   - title: Pause
     resumeLabel: Resume
     restartLabel: Restart
@@ -110,9 +110,9 @@ MonoBehaviour:
     buttonSprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
     buttonColor: {r: 0.58431375, g: 0.15294118, b: 0.15294118, a: 1}
     textColor: {r: 1, g: 0.68235296, b: 0.29803923, a: 1}
-    panelColor: {r: 0.27450982, g: 0.11764706, b: 0.047058824, a: 1}
+    panelColor: {r: 0.27450982, g: 0.11764706, b: 0.047058824, a: 0.8627451}
     buttonOutlineColor: {r: 0.3584906, g: 0.055238996, b: 0.045656823, a: 1}
-    panelOutlineColor: {r: 0.16037738, g: 0.008321469, b: 0.008321469, a: 1}
+    panelOutlineColor: {r: 0.16037738, g: 0.008321469, b: 0.008321469, a: 0.8627451}
   pauseText: {fileID: 6010218724517268496}
   resumeText: {fileID: 649313763415644592}
   restartText: {fileID: 9136017757920450560}
