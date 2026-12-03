@@ -1,7 +1,7 @@
-using UnityEngine;
-using UnityEngine.UI;
-using UnityEngine.SceneManagement;
 using TMPro;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 [System.Serializable]
 public class PauseTheme
@@ -22,7 +22,7 @@ public class PauseTheme
 
 public class PauseMenu : MonoBehaviour
 {
-    
+
     public GameObject pausePanel;
     public int biome;
     public PauseTheme[] themes = new PauseTheme[6];
@@ -35,8 +35,8 @@ public class PauseMenu : MonoBehaviour
     public Image[] buttonSprites;
     public Image panel;
 
-    public static bool paused {get; private set;}
-    
+    public static bool paused { get; private set; }
+
     // initially hide the menu
     void Awake()
     {
@@ -53,7 +53,7 @@ public class PauseMenu : MonoBehaviour
     void SetTheme()
     {
         PauseTheme theme = themes[biome];
-        if(theme == null)
+        if (theme == null)
         {
             return;
         }
