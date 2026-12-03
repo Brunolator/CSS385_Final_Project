@@ -93,7 +93,7 @@ public class TrayItem : MonoBehaviour
         numberTextObj.transform.SetParent(numberCircle.transform, false);
         numberText = numberTextObj.AddComponent<TextMeshProUGUI>();
         numberText.text = remaining.ToString();
-        numberText.fontSize = numberCircleSize * 2 / 3;
+        numberText.fontSize = numberCircleSize * 3 / 4;
         numberText.color = Color.black;
         numberText.alignment = TextAlignmentOptions.Center;
     }
