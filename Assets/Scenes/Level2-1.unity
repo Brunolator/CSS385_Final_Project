@@ -1788,6 +1788,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TrayItem
   itemSpawn: {fileID: 215061568937144427, guid: 6abffa83234c149b1b7997a3b3ae219a, type: 3}
   spawnPoint: {fileID: 249322420}
+  spawnedObjectName: 
   max: 1
 --- !u!114 &1315796202
 MonoBehaviour:
@@ -1990,6 +1991,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TrayItem
   itemSpawn: {fileID: 3671101694024382145, guid: c52210db7a847064d880df2140517089, type: 3}
   spawnPoint: {fileID: 249322420}
+  spawnedObjectName: 
   max: 3
 --- !u!114 &1498251881
 MonoBehaviour:
@@ -2343,6 +2345,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TrayItem
   itemSpawn: {fileID: 6339397390799985071, guid: f8b5453bf71184faf8a3f3b745f3d4da, type: 3}
   spawnPoint: {fileID: 249322420}
+  spawnedObjectName: Spikes
   max: 1
 --- !u!114 &1871847263
 MonoBehaviour:
@@ -2408,8 +2411,8 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
-  m_Type: 1
+  m_Sprite: {fileID: 8829469961954359934, guid: 11f1918ee013a4425a56e6f523fdc89d, type: 3}
+  m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
   m_FillMethod: 4

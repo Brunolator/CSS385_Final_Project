@@ -46,9 +46,15 @@ public class TrayItem : MonoBehaviour
         button.interactable = unlimited || remaining > 0;
         numObjectsCreated = 0;
 
+        // If there is no image attached to me, create it from the prefab
+        if (TryGetComponent<Image>(out Image image) && image.sprite == null && itemSpawn.TryGetComponent<SpriteRenderer>(out SpriteRenderer otherSprite))
+        {
+            image.sprite = otherSprite.sprite;
+        }
+
         if (name != null)
         {
-            CreateName();
+            CreateNameText();
         }
         if (!unlimited)
         {
@@ -78,7 +84,7 @@ public class TrayItem : MonoBehaviour
         numObjectsCreated++;
     }
 
-    private void CreateName()
+    private void CreateNameText()
     {
         GameObject nameTextObj = new GameObject("nameText-" + name);
         nameTextObj.transform.SetParent(transform, false);
