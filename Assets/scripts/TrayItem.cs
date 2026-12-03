@@ -74,14 +74,38 @@ public class TrayItem : MonoBehaviour
         Vector3 currentSpawnOffset = (numObjectsCreated % 5) * spawnOffset;
         GameObject spawned = Instantiate(itemSpawn, spawnPoint.position + currentSpawnOffset, spawnPoint.rotation);
 
-        // reduce the amount of boards you can work with
+        // Find all draggable objects in the spawned object, and tell them who they were spawned by
+        Draggable[] draggables = spawned.GetComponentsInChildren<Draggable>();
+        foreach (Draggable draggable in draggables)
+        {
+            draggable.SetWhoSpawnedMe(this);
+        }
+
         if (!unlimited)
         {
-            remaining--;
-            numberText.text = remaining.ToString();
+            // Reduce the remaining object count
+            SetRemaining(remaining - 1);
             button.interactable = unlimited || remaining > 0;
         }
         numObjectsCreated++;
+    }
+
+    public void OnSpawnedObjectDeleted()
+    {
+        if (!unlimited)
+        {
+            SetRemaining(Mathf.Min(remaining + 1, max));
+        }
+    }
+
+    private void SetRemaining(int amount)
+    {
+        if (unlimited)
+        {
+            return;
+        }
+        remaining = amount;
+        numberText.text = remaining.ToString();
     }
 
     private void CreateNameText()
