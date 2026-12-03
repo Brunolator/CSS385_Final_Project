@@ -16,6 +16,8 @@ public class PauseTheme
     public Color buttonColor = Color.white; // default to white
     public Color textColor = Color.white; // default to white
     public Color panelColor = Color.grey;
+    public Color buttonOutlineColor = Color.black; // default to black
+    public Color panelOutlineColor = Color.black; // default to black
 }
 
 public class PauseMenu : MonoBehaviour
@@ -66,8 +68,12 @@ public class PauseMenu : MonoBehaviour
         {
             spr.sprite = theme.buttonSprite;
             spr.color = theme.buttonColor;
+            Outline outline = spr.GetComponent<Outline>();
+            outline.effectColor = theme.buttonOutlineColor;
         }
         panel.color = theme.panelColor;
+        Outline panelOutline = panel.GetComponent<Outline>();
+        panelOutline.effectColor = theme.panelOutlineColor;
     }
 
     void SetText(TMP_Text label, string text, PauseTheme theme)

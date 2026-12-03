@@ -149,6 +149,7 @@ GameObject:
   - component: {fileID: 1260333892858053707}
   - component: {fileID: 1189049459525190864}
   - component: {fileID: 146740439471463792}
+  - component: {fileID: 2141006814078746737}
   m_Layer: 5
   m_Name: Restart Level
   m_TagString: Untagged
@@ -270,6 +271,21 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &2141006814078746737
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 605512400041875109}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
+  m_EffectColor: {r: 0, g: 0, b: 0, a: 0.5}
+  m_EffectDistance: {x: 1, y: -1}
+  m_UseGraphicAlpha: 1
 --- !u!1 &1273295760547485427
 GameObject:
   m_ObjectHideFlags: 0
@@ -764,6 +780,7 @@ GameObject:
   - component: {fileID: 7497576983771938249}
   - component: {fileID: 957797008011175268}
   - component: {fileID: 5766059627288176594}
+  - component: {fileID: 8916922055770842023}
   m_Layer: 5
   m_Name: Exit to Select
   m_TagString: Untagged
@@ -885,6 +902,21 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &8916922055770842023
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6079792892659721695}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
+  m_EffectColor: {r: 0, g: 0, b: 0, a: 0.5}
+  m_EffectDistance: {x: 1, y: -1}
+  m_UseGraphicAlpha: 1
 --- !u!1 &6549423210940408310
 GameObject:
   m_ObjectHideFlags: 0
@@ -930,7 +962,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PauseMenu
   pausePanel: {fileID: 1273295760547485427}
-  biome: 5
+  biome: 2
   themes:
   - title: Pause
     resumeLabel: Resume
@@ -941,6 +973,8 @@ MonoBehaviour:
     buttonColor: {r: 0.4339623, g: 0.4339623, b: 0.4339623, a: 1}
     textColor: {r: 1, g: 1, b: 1, a: 1}
     panelColor: {r: 0.23584908, g: 0.23584908, b: 0.23584908, a: 0.8627451}
+    buttonOutlineColor: {r: 0, g: 0, b: 0, a: 1}
+    panelOutlineColor: {r: 0, g: 0, b: 0, a: 1}
   - title: Pause
     resumeLabel: Resume
     restartLabel: Restart
@@ -950,6 +984,8 @@ MonoBehaviour:
     buttonColor: {r: 0.2971698, g: 0.5590804, b: 1, a: 1}
     textColor: {r: 0.8160377, g: 0.9005078, b: 1, a: 1}
     panelColor: {r: 0.17254902, g: 0.36967477, b: 0.7176471, a: 0.8627451}
+    buttonOutlineColor: {r: 0.30962977, g: 0.4746019, b: 0.9245283, a: 1}
+    panelOutlineColor: {r: 0, g: 0, b: 0, a: 1}
   - title: Pause
     resumeLabel: Resume
     restartLabel: Restart
@@ -959,24 +995,30 @@ MonoBehaviour:
     buttonColor: {r: 0.15263441, g: 0.6603774, b: 0.20569327, a: 1}
     textColor: {r: 0.6019216, g: 1, b: 0.5990566, a: 1}
     panelColor: {r: 0.111739054, g: 0.2924528, b: 0.15110275, a: 0.8627451}
+    buttonOutlineColor: {r: 0, g: 0, b: 0, a: 1}
+    panelOutlineColor: {r: 0, g: 0, b: 0, a: 1}
   - title: Pause
     resumeLabel: Resume
     restartLabel: Restart
     selectLabel: Level Select
     exitLabel: Exit to Desktop
     buttonSprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
-    buttonColor: {r: 0, g: 0.46226418, b: 0.014013172, a: 1}
-    textColor: {r: 0.64705884, g: 0.8254704, b: 1, a: 1}
-    panelColor: {r: 0.5849056, g: 0.43906328, b: 0.25658596, a: 0.8627451}
+    buttonColor: {r: 0.9433962, g: 0.63521975, b: 0.33374867, a: 1}
+    textColor: {r: 1, g: 0.9589921, b: 0.9009434, a: 1}
+    panelColor: {r: 0.6509434, g: 0.34636474, b: 0.21800464, a: 0.8627451}
+    buttonOutlineColor: {r: 0, g: 0, b: 0, a: 1}
+    panelOutlineColor: {r: 0, g: 0, b: 0, a: 1}
   - title: Pause
     resumeLabel: Resume
     restartLabel: Restart
     selectLabel: Level Select
     exitLabel: Exit to Desktop
     buttonSprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
-    buttonColor: {r: 0.5849056, g: 0.1517444, b: 0.1517444, a: 1}
-    textColor: {r: 1, g: 0.68385565, b: 0.2971698, a: 1}
-    panelColor: {r: 0.4245283, g: 0.15705258, b: 0.05006229, a: 0.8627451}
+    buttonColor: {r: 0, g: 0.4627451, b: 0.015686275, a: 1}
+    textColor: {r: 0.64705884, g: 0.8235294, b: 1, a: 1}
+    panelColor: {r: 0.58431375, g: 0.4392157, b: 0.25490198, a: 0.8627451}
+    buttonOutlineColor: {r: 0, g: 0, b: 0, a: 1}
+    panelOutlineColor: {r: 0, g: 0, b: 0, a: 1}
   - title: Pause
     resumeLabel: Resume
     restartLabel: Restart
@@ -986,6 +1028,8 @@ MonoBehaviour:
     buttonColor: {r: 0.58431375, g: 0.15294118, b: 0.15294118, a: 1}
     textColor: {r: 1, g: 0.68235296, b: 0.29803923, a: 1}
     panelColor: {r: 0.27450982, g: 0.11764706, b: 0.047058824, a: 1}
+    buttonOutlineColor: {r: 0.3584906, g: 0.055238996, b: 0.045656823, a: 1}
+    panelOutlineColor: {r: 0.16037738, g: 0.008321469, b: 0.008321469, a: 1}
   pauseText: {fileID: 2886524124600318159}
   resumeText: {fileID: 6250579631547677664}
   restartText: {fileID: 1102035521451124332}
@@ -1009,6 +1053,7 @@ GameObject:
   - component: {fileID: 2764263114442221409}
   - component: {fileID: 5232664900855922858}
   - component: {fileID: 2857172659457076447}
+  - component: {fileID: 439980904866296247}
   m_Layer: 5
   m_Name: Exit
   m_TagString: Untagged
@@ -1130,6 +1175,21 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+--- !u!114 &439980904866296247
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6698224344177122008}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e19747de3f5aca642ab2be37e372fb86, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Outline
+  m_EffectColor: {r: 0, g: 0, b: 0, a: 0.5}
+  m_EffectDistance: {x: 1, y: -1}
+  m_UseGraphicAlpha: 1
 --- !u!1 &6805186618662018646
 GameObject:
   m_ObjectHideFlags: 0
