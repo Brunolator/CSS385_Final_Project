@@ -124,7 +124,7 @@ public class ThrowingEnemy : Enemy
         );
         spriteRenderer.sprite = whiteSquare;
         spriteRenderer.color = new Color(0.8f, 0.3f, 0.1f, 1f);
-        spriteRenderer.sortingLayerName = "Throwing Projectile";
+        spriteRenderer.sortingLayerName = "ThrowingProjectile";
         spriteRenderer.material = new Material(Shader.Find("Universal Render Pipeline/2D/Sprite-Unlit-Default"));
 
         // Add physics components

@@ -61,7 +61,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 2100000, guid: 9dfc825aed78fcd4ba02077103263b40, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -80,8 +80,8 @@ SpriteRenderer:
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: -520496101
+  m_SortingLayer: 1
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 3273718621795468251, guid: ac5dbf31ea92043fdb7615258c02b889, type: 3}
@@ -180,10 +180,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 555fcb54cbea443df966a9ae006bf07d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FootCrusher
+  detectRange: 0
+  detectHeight: 0
   detectSize: {x: 1, y: 0.2}
   detectDistance: 6
   fallDistance: 5
   fallSpeed: 18
   riseSpeed: 3
   restTime: 0.5
-  lvlManager: {fileID: 0}

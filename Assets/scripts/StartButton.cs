@@ -6,7 +6,6 @@ public class StartButton : MonoBehaviour
     public TMP_Text buttonLabel;
     LevelManager lvlManager;
     Button button;
-    bool running;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
     {
@@ -16,27 +15,22 @@ public class StartButton : MonoBehaviour
         button.onClick.AddListener(StateTransition);
     }
 
+    void Update()
+    {
+        buttonLabel.text = LevelManager.isRunning ? "Reset" : "Run";
+    }
+
     void StateTransition()
     {
         // switch from running to stopped
-        if (running)
+        if (LevelManager.isRunning)
         {
             lvlManager.StopSimulation();
-            running = false;
-            if (buttonLabel != null)
-            {
-                buttonLabel.text = "Start";
-            }
         }
         else
         {
             // switch from stopped to running
             lvlManager.StartSimulation();
-            running = true;
-            if (buttonLabel != null)
-            {
-                buttonLabel.text = "Reset";
-            }
         }
 
     }

@@ -10,11 +10,13 @@ public class TrayItem : MonoBehaviour
 {
     public GameObject itemSpawn;
     public Transform spawnPoint;
+    public string spawnedObjectName;
     public int max = 3; // negative values mean unlimited
     bool unlimited;
     private static Sprite numberCircleSprite;
-    private TextMeshProUGUI numberText;
     private float numberCircleSize = 40f;
+    private TextMeshProUGUI numberText;
+    private float nameTextSize = 28f;
     private static int numObjectsCreated = 0;
     private Vector2 spawnOffset = new Vector3(0.25f, -0.25f, 0f);
     private GameObject numberCircle;
@@ -44,6 +46,16 @@ public class TrayItem : MonoBehaviour
         button.interactable = unlimited || remaining > 0;
         numObjectsCreated = 0;
 
+        // If there is no image attached to me, create it from the prefab
+        if (TryGetComponent<Image>(out Image image) && image.sprite == null && itemSpawn.TryGetComponent<SpriteRenderer>(out SpriteRenderer otherSprite))
+        {
+            image.sprite = otherSprite.sprite;
+        }
+
+        if (name != null)
+        {
+            CreateNameText();
+        }
         if (!unlimited)
         {
             CreateNumberCircle();
@@ -62,14 +74,50 @@ public class TrayItem : MonoBehaviour
         Vector3 currentSpawnOffset = (numObjectsCreated % 5) * spawnOffset;
         GameObject spawned = Instantiate(itemSpawn, spawnPoint.position + currentSpawnOffset, spawnPoint.rotation);
 
-        // reduce the amount of boards you can work with
+        // Find all draggable objects in the spawned object, and tell them who they were spawned by
+        Draggable[] draggables = spawned.GetComponentsInChildren<Draggable>();
+        foreach (Draggable draggable in draggables)
+        {
+            draggable.SetWhoSpawnedMe(this);
+        }
+
         if (!unlimited)
         {
-            remaining--;
-            numberText.text = remaining.ToString();
+            // Reduce the remaining object count
+            SetRemaining(remaining - 1);
             button.interactable = unlimited || remaining > 0;
         }
         numObjectsCreated++;
+    }
+
+    public void OnSpawnedObjectDeleted()
+    {
+        if (!unlimited)
+        {
+            SetRemaining(Mathf.Min(remaining + 1, max));
+        }
+    }
+
+    private void SetRemaining(int amount)
+    {
+        if (unlimited)
+        {
+            return;
+        }
+        remaining = amount;
+        numberText.text = remaining.ToString();
+    }
+
+    private void CreateNameText()
+    {
+        GameObject nameTextObj = new GameObject("nameText-" + name);
+        nameTextObj.transform.SetParent(transform, false);
+        nameTextObj.transform.localPosition -= new Vector3(0f, GetComponent<RectTransform>().rect.height / 2 + 20f);
+        TextMeshProUGUI nameText = nameTextObj.AddComponent<TextMeshProUGUI>();
+        nameText.text = spawnedObjectName;
+        nameText.fontSize = nameTextSize;
+        nameText.color = Color.white;
+        nameText.alignment = TextAlignmentOptions.Center;
     }
 
     private void CreateNumberCircle()
