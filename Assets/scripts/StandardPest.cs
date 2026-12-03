@@ -2,7 +2,6 @@ using UnityEngine;
 
 public class StandardPest : Enemy
 {
-    public LevelManager lvlManager;
     public float windup = 0.4f;
     public float lungeSpd = 14f;
     public float lungeDistance = 6f;
@@ -60,7 +59,7 @@ public class StandardPest : Enemy
     void FixedUpdate()
     {
         // don't update player state if not simulating, level already over or player object is disabled
-        if(!isInSimulation || frozen || dead)
+        if (!isInSimulation || frozen || dead)
         {
             return;
         }
@@ -78,8 +77,8 @@ public class StandardPest : Enemy
                 if (player != null)
                 {
                     float dir = player.transform.position.x - transform.position.x;
-                    
-                    if(dir < 0)
+
+                    if (dir < 0)
                     {
                         lungeDirection = -1f;
                     }
@@ -97,7 +96,7 @@ public class StandardPest : Enemy
                 sprite.flipX = lungeDirection == 1f;
                 windupTimer -= Time.fixedDeltaTime;
                 // if timer is finished, start lunging
-                if(windupTimer <= 0f)
+                if (windupTimer <= 0f)
                 {
                     lunged = 0f;
                     currentState = State.Lunging;
@@ -111,7 +110,7 @@ public class StandardPest : Enemy
                 // return back to start position
                 transform.position = Vector3.MoveTowards(transform.position, startPosition, returnSpeed * Time.fixedDeltaTime);
                 // when back at start position, start idling again
-                if(transform.position == startPosition)
+                if (transform.position == startPosition)
                 {
                     currentState = State.Idle;
                 }
@@ -130,7 +129,7 @@ public class StandardPest : Enemy
         foreach (RaycastHit2D hit in hits)
         {
             // skip this object in detection
-            if(hit.collider == collider)
+            if (hit.collider == collider)
             {
                 continue;
             }
@@ -141,7 +140,7 @@ public class StandardPest : Enemy
             }
 
             // calculate distance to object
-            transform.position += (Vector3) (direction * hit.distance);
+            transform.position += (Vector3)(direction * hit.distance);
 
             if (hit.collider.GetComponentInParent<Walking>() != null)
             {
@@ -154,7 +153,7 @@ public class StandardPest : Enemy
         transform.position += (Vector3)(direction * step);
         lunged += step;
         // stop moving if lunged far enough, begin recovering
-        if(lunged >= lungeDistance)
+        if (lunged >= lungeDistance)
         {
             StartRecovering();
         }

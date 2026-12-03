@@ -8,7 +8,6 @@ public class PowerLine : Simulated
     PairDraggable anchor1Draggable;
     GameObject anchor2;
     PairDraggable anchor2Draggable;
-
     public float maxRopeLength = 8;
     Rope rope;
 

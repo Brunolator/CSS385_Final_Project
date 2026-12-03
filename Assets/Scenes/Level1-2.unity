@@ -1115,6 +1115,63 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 856126907}
   m_CullTransparentMesh: 1
+--- !u!1001 &879032536
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 4571609019493990546, guid: df8050c55e7cb1443b1c59fdc71c5a69, type: 3}
+      propertyPath: m_Name
+      value: WinEffect
+      objectReference: {fileID: 0}
+    - target: {fileID: 7105682540526635735, guid: df8050c55e7cb1443b1c59fdc71c5a69, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7105682540526635735, guid: df8050c55e7cb1443b1c59fdc71c5a69, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7105682540526635735, guid: df8050c55e7cb1443b1c59fdc71c5a69, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7105682540526635735, guid: df8050c55e7cb1443b1c59fdc71c5a69, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 7105682540526635735, guid: df8050c55e7cb1443b1c59fdc71c5a69, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0.7071068
+      objectReference: {fileID: 0}
+    - target: {fileID: 7105682540526635735, guid: df8050c55e7cb1443b1c59fdc71c5a69, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7105682540526635735, guid: df8050c55e7cb1443b1c59fdc71c5a69, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7105682540526635735, guid: df8050c55e7cb1443b1c59fdc71c5a69, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: -90
+      objectReference: {fileID: 0}
+    - target: {fileID: 7105682540526635735, guid: df8050c55e7cb1443b1c59fdc71c5a69, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7105682540526635735, guid: df8050c55e7cb1443b1c59fdc71c5a69, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: df8050c55e7cb1443b1c59fdc71c5a69, type: 3}
 --- !u!1 &902558792
 GameObject:
   m_ObjectHideFlags: 0
@@ -1930,7 +1987,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5058c761ae6fb475b81b8e88d34ecb02, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StartButton
-  lvlManager: {fileID: 1658436171}
   buttonLabel: {fileID: 1569876692}
 --- !u!114 &1763811293
 MonoBehaviour:
@@ -2328,3 +2384,4 @@ SceneRoots:
   - {fileID: 621408967}
   - {fileID: 839412420}
   - {fileID: 453997103}
+  - {fileID: 879032536}
