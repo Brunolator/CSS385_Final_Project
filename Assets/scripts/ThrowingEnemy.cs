@@ -1,3 +1,4 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class ThrowingEnemy : Enemy
@@ -127,11 +128,17 @@ public class ThrowingEnemy : Enemy
         // Add physics components
         Rigidbody2D projectileBody = projectileObj.AddComponent<Rigidbody2D>();
         Collider2D projectileCollider = projectileObj.AddComponent<BoxCollider2D>();
-        Physics2D.IgnoreCollision(collider, projectileCollider, true); // Do not collide with my own projectile
+        // Disable collisions with my own projectile
+        Physics2D.IgnoreCollision(collider, projectileCollider, true);
+        // Make bouncy
         PhysicsMaterial2D bouncy = Resources.Load<PhysicsMaterial2D>("Materials/Bouncy");
-        projectileCollider.sharedMaterial = bouncy; // Make bouncy
-        projectileTrigger = projectileObj.AddComponent<BoxCollider2D>(); // Add trigger
+        projectileCollider.sharedMaterial = bouncy;
+        // Add the projectile's trigger
+        projectileTrigger = projectileObj.AddComponent<BoxCollider2D>();
         projectileTrigger.isTrigger = true;
+        // Make kill things on contact
+        KillsOnContact projectileKillScript = projectileBody.AddComponent<KillsOnContact>();
+        projectileKillScript.AddException(collider); // Make not kill myself
 
         // Add the script
         projectileScript = projectileObj.AddComponent<Projectile>();

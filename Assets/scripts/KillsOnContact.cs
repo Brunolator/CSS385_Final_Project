@@ -1,19 +1,32 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class KillsOnContact : MonoBehaviour
 {
     LevelManager lvlManager;
     bool triggered;
+    HashSet<Collider2D> exceptions;
 
     void Awake()
     {
+        exceptions = new HashSet<Collider2D>();
         lvlManager = FindAnyObjectByType<LevelManager>();
     }
 
     void OnTriggerEnter2D(Collider2D other)
     {
-        // if already triggered, do nothing
-        if (triggered)
+        processCollision(other);
+    }
+
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        processCollision(collision.collider);
+    }
+
+    private void processCollision(Collider2D other)
+    {
+        // if already triggered or other is on the exception list, do nothing
+        if (triggered || exceptions.Contains(other))
         {
             return;
         }
@@ -23,14 +36,18 @@ public class KillsOnContact : MonoBehaviour
             enemy.Disable();
             return;
         }
-        // if the other object colliding is not a walking item, skip
-        if (other.GetComponentInParent<Walking>() == null)
+        if (other.TryGetComponent<Walking>(out Walking walking))
         {
-            return;
+            triggered = true;
+            // set level to failed until simulation ends
+            lvlManager.OnGoalFailed();
         }
-        triggered = true;
-        // set level to failed until simulation ends
-        lvlManager.OnGoalFailed();
+    }
+
+    // Adds a collider for something it shouldn't try to kill
+    public void AddException(Collider2D newException)
+    {
+        exceptions.Add(newException);
     }
 
     // Update is called once per frame
