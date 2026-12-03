@@ -10,11 +10,8 @@ public class FootCrusher : Enemy
     public float riseSpeed = 3f;
     public float restTime = 0.5f;
 
-    enum State {Waiting, Falling, Resting, Rising};
+    enum State { Waiting, Falling, Resting, Rising };
     State currentState = State.Waiting;
-
-    Collider2D collider;
-    public LevelManager lvlManager;
     Vector3 startPosition;
     float restTimer;
     float fallen;
@@ -24,8 +21,11 @@ public class FootCrusher : Enemy
     protected override void Awake()
     {
         base.Awake();
-        collider = GetComponent<Collider2D>();
         startPosition = transform.position;
+        if (lvlManager == null)
+        {
+            lvlManager = FindAnyObjectByType<LevelManager>();
+        }
     }
 
     // begin simulation and reset state to Waiting
@@ -83,7 +83,7 @@ public class FootCrusher : Enemy
             // resting state, keep foot where it is until the timer ends
             case State.Resting:
                 restTimer -= Time.fixedDeltaTime;
-                if(restTimer <= 0f)
+                if (restTimer <= 0f)
                 {
                     currentState = State.Rising;
                 }
@@ -91,7 +91,7 @@ public class FootCrusher : Enemy
             // rising state, foot returns to the original position
             case State.Rising:
                 transform.position += Vector3.up * riseSpeed * Time.fixedDeltaTime;
-                if(transform.position.y >= startPosition.y)
+                if (transform.position.y >= startPosition.y)
                 {
                     transform.position = startPosition;
                     currentState = State.Waiting;
@@ -102,14 +102,14 @@ public class FootCrusher : Enemy
 
     void Fall()
     {
-        
+
         float step = Mathf.Min(fallSpeed * Time.fixedDeltaTime, fallDistance - fallen);
         // find colliders south of the foot
         RaycastHit2D[] hits = Physics2D.BoxCastAll(collider.bounds.center, collider.bounds.size, 0f, Vector2.down, step);
         foreach (RaycastHit2D hit in hits)
         {
             // skip over current collider
-            if(hit.collider == collider)
+            if (hit.collider == collider)
             {
                 continue;
             }
@@ -121,7 +121,7 @@ public class FootCrusher : Enemy
 
             transform.position += Vector3.down * hit.distance;
             // if collider is a walking object (character), stomp down
-            if(hit.collider.GetComponentInParent<Walking>() != null)
+            if (hit.collider.GetComponentInParent<Walking>() != null)
             {
                 lvlManager.OnGoalFailed();
             }
@@ -152,7 +152,7 @@ public class FootCrusher : Enemy
         foreach (RaycastHit2D hit in hits)
         {
             // skip over current collider
-            if(hit.collider == collider)
+            if (hit.collider == collider)
             {
                 continue;
             }
@@ -162,7 +162,7 @@ public class FootCrusher : Enemy
                 continue;
             }
             // check if player is under the foot, if yes, return true
-            if(hit.collider.GetComponentInParent<Walking>() != null)
+            if (hit.collider.GetComponentInParent<Walking>() != null)
             {
                 return true;
             }

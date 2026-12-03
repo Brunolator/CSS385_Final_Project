@@ -3,8 +3,14 @@ using UnityEngine;
 
 public class Goal : Simulated
 {
-    public LevelManager lvlManager;
+    LevelManager lvlManager;
     bool goalReached;
+
+    protected override void Awake()
+    {
+        base.Awake();
+        lvlManager = FindAnyObjectByType<LevelManager>();
+    }
 
     void OnTriggerEnter2D(Collider2D other)
     {

@@ -11,10 +11,12 @@ public class Enemy : Simulated
     protected SpriteRenderer sprite;
     protected Color originalColor;
     protected Collider2D collider;
+    protected LevelManager lvlManager;
 
     protected override void Awake()
     {
         base.Awake();
+        lvlManager = FindAnyObjectByType<LevelManager>();
         collider = GetComponent<Collider2D>();
         sprite = GetComponentInChildren<SpriteRenderer>();
         if (sprite != null)

@@ -3,13 +3,14 @@ using UnityEngine;
 using UnityEngine.UI;
 public class StartButton : MonoBehaviour
 {
-    public LevelManager lvlManager;
     public TMP_Text buttonLabel;
+    LevelManager lvlManager;
     Button button;
     bool running;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Awake()
     {
+        lvlManager = FindAnyObjectByType<LevelManager>();
         // set up button to use for state transitions
         button = GetComponent<Button>();
         button.onClick.AddListener(StateTransition);

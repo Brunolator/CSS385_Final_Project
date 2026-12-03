@@ -64,7 +64,7 @@ public class Projectile : PhysicsSimulated
     void OnTriggerEnter2D(Collider2D other)
     {
         // If entered a spike trap while not going towards an object, disable myself
-        if (!goingTowardsAnObject && other.GetComponentInParent<SpikeTrap>() != null)
+        if (!goingTowardsAnObject && other != myCollider && other.GetComponentInParent<KillsOnContact>() != null)
         {
             gameObject.SetActive(false);
         }

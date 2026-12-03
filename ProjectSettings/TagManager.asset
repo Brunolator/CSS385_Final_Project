@@ -42,6 +42,12 @@ TagManager:
   - name: Default
     uniqueID: 0
     locked: 0
+  - name: Throwing Projectile
+    uniqueID: 3896473891
+    locked: 0
+  - name: Anchor
+    uniqueID: 3134182031
+    locked: 0
   m_RenderingLayers:
   - Default
   m_MigratedRenderPipelines: []
