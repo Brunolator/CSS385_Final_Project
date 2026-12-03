@@ -1,10 +1,37 @@
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
+using TMPro;
+
+[System.Serializable]
+public class PauseTheme
+{
+    public string title = "Pause";
+    public string resumeLabel = "Resume";
+    public string restartLabel = "Restart";
+    public string selectLabel = "Level Select";
+    public string exitLabel = "Exit to Desktop";
+
+    public Sprite buttonSprite;
+    public Color buttonColor = Color.white; // default to white
+    public Color textColor = Color.white; // default to white
+    public Color panelColor = Color.grey;
+}
+
 public class PauseMenu : MonoBehaviour
 {
     
     public GameObject pausePanel;
+    public int biome;
+    public PauseTheme[] themes = new PauseTheme[6];
+
+    public TMP_Text pauseText;
+    public TMP_Text resumeText;
+    public TMP_Text restartText;
+    public TMP_Text selectText;
+    public TMP_Text exitText;
+    public Image[] buttonSprites;
+    public Image panel;
 
     public static bool paused {get; private set;}
     
@@ -14,6 +41,39 @@ public class PauseMenu : MonoBehaviour
         paused = false;
         Time.timeScale = 1f;
         pausePanel.SetActive(false);
+    }
+
+    void Start()
+    {
+        SetTheme();
+    }
+
+    void SetTheme()
+    {
+        PauseTheme theme = themes[biome];
+        if(theme == null)
+        {
+            return;
+        }
+
+        SetText(pauseText, theme.title, theme);
+        SetText(resumeText, theme.resumeLabel, theme);
+        SetText(restartText, theme.restartLabel, theme);
+        SetText(selectText, theme.selectLabel, theme);
+        SetText(exitText, theme.exitLabel, theme);
+
+        foreach (Image spr in buttonSprites)
+        {
+            spr.sprite = theme.buttonSprite;
+            spr.color = theme.buttonColor;
+        }
+        panel.color = theme.panelColor;
+    }
+
+    void SetText(TMP_Text label, string text, PauseTheme theme)
+    {
+        label.text = text;
+        label.color = theme.textColor;
     }
 
     // stop time and show the menu panel

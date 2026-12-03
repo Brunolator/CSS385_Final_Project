@@ -204,7 +204,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -819,7 +819,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -930,6 +930,73 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PauseMenu
   pausePanel: {fileID: 1273295760547485427}
+  biome: 5
+  themes:
+  - title: Pause
+    resumeLabel: Resume
+    restartLabel: Restart
+    selectLabel: Level Select
+    exitLabel: Exit to Desktop
+    buttonSprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
+    buttonColor: {r: 0.4339623, g: 0.4339623, b: 0.4339623, a: 1}
+    textColor: {r: 1, g: 1, b: 1, a: 1}
+    panelColor: {r: 0.23584908, g: 0.23584908, b: 0.23584908, a: 0.8627451}
+  - title: Pause
+    resumeLabel: Resume
+    restartLabel: Restart
+    selectLabel: Level Select
+    exitLabel: Exit to Desktop
+    buttonSprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
+    buttonColor: {r: 0.2971698, g: 0.5590804, b: 1, a: 1}
+    textColor: {r: 0.8160377, g: 0.9005078, b: 1, a: 1}
+    panelColor: {r: 0.17254902, g: 0.36967477, b: 0.7176471, a: 0.8627451}
+  - title: Pause
+    resumeLabel: Resume
+    restartLabel: Restart
+    selectLabel: Level Select
+    exitLabel: Exit to Desktop
+    buttonSprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
+    buttonColor: {r: 0.15263441, g: 0.6603774, b: 0.20569327, a: 1}
+    textColor: {r: 0.6019216, g: 1, b: 0.5990566, a: 1}
+    panelColor: {r: 0.111739054, g: 0.2924528, b: 0.15110275, a: 0.8627451}
+  - title: Pause
+    resumeLabel: Resume
+    restartLabel: Restart
+    selectLabel: Level Select
+    exitLabel: Exit to Desktop
+    buttonSprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
+    buttonColor: {r: 0, g: 0.46226418, b: 0.014013172, a: 1}
+    textColor: {r: 0.64705884, g: 0.8254704, b: 1, a: 1}
+    panelColor: {r: 0.5849056, g: 0.43906328, b: 0.25658596, a: 0.8627451}
+  - title: Pause
+    resumeLabel: Resume
+    restartLabel: Restart
+    selectLabel: Level Select
+    exitLabel: Exit to Desktop
+    buttonSprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
+    buttonColor: {r: 0.5849056, g: 0.1517444, b: 0.1517444, a: 1}
+    textColor: {r: 1, g: 0.68385565, b: 0.2971698, a: 1}
+    panelColor: {r: 0.4245283, g: 0.15705258, b: 0.05006229, a: 0.8627451}
+  - title: Pause
+    resumeLabel: Resume
+    restartLabel: Restart
+    selectLabel: Level Select
+    exitLabel: Exit to Desktop
+    buttonSprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
+    buttonColor: {r: 0.58431375, g: 0.15294118, b: 0.15294118, a: 1}
+    textColor: {r: 1, g: 0.68235296, b: 0.29803923, a: 1}
+    panelColor: {r: 0.27450982, g: 0.11764706, b: 0.047058824, a: 1}
+  pauseText: {fileID: 2886524124600318159}
+  resumeText: {fileID: 6250579631547677664}
+  restartText: {fileID: 1102035521451124332}
+  selectText: {fileID: 1492891247092478643}
+  exitText: {fileID: 5995318094105431071}
+  buttonSprites:
+  - {fileID: 7099256303467612542}
+  - {fileID: 1189049459525190864}
+  - {fileID: 957797008011175268}
+  - {fileID: 5232664900855922858}
+  panel: {fileID: 6498457016794747668}
 --- !u!1 &6698224344177122008
 GameObject:
   m_ObjectHideFlags: 0
@@ -997,7 +1064,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1268,7 +1335,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
