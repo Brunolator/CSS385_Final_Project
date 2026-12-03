@@ -14,8 +14,10 @@ public class ThrowingEnemy : Enemy
     Projectile projectileScript;
     Walking targetedPlayer;
 
-    void Start()
+    protected override void Awake()
     {
+        base.Awake();
+
         currentState = State.Idle;
         startPosition = transform.position;
 

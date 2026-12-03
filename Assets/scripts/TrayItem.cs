@@ -14,7 +14,7 @@ public class TrayItem : MonoBehaviour
     bool unlimited;
     private static Sprite numberCircleSprite;
     private TextMeshProUGUI numberText;
-    private float numberCircleSize = 24f;
+    private float numberCircleSize = 40f;
     private static int numObjectsCreated = 0;
     private Vector2 spawnOffset = new Vector3(0.25f, -0.25f, 0f);
     private GameObject numberCircle;
@@ -93,7 +93,7 @@ public class TrayItem : MonoBehaviour
         numberTextObj.transform.SetParent(numberCircle.transform, false);
         numberText = numberTextObj.AddComponent<TextMeshProUGUI>();
         numberText.text = remaining.ToString();
-        numberText.fontSize = 16f;
+        numberText.fontSize = numberCircleSize * 2 / 3;
         numberText.color = Color.black;
         numberText.alignment = TextAlignmentOptions.Center;
     }

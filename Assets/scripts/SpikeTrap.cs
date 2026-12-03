@@ -2,8 +2,13 @@ using UnityEngine;
 
 public class SpikeTrap : MonoBehaviour
 {
-    public LevelManager lvlManager;
+    LevelManager lvlManager;
     bool triggered;
+
+    void Awake()
+    {
+        lvlManager = FindAnyObjectByType<LevelManager>();
+    }
 
     void OnTriggerEnter2D(Collider2D other)
     {
@@ -13,7 +18,7 @@ public class SpikeTrap : MonoBehaviour
             return;
         }
         // disable enemy that hits trap
-        if(other.GetComponentInParent<Enemy>() != null)
+        if (other.GetComponentInParent<Enemy>() != null)
         {
             Enemy enemy = other.GetComponentInParent<Enemy>();
             enemy.Disable();

@@ -18,7 +18,6 @@ public class LevelNode : MonoBehaviour
     // get the current completion status from the level
     public bool isCompleted => SaveManager.IsCompleted(levelName);
 
-    //TODO: add prerequisite management for levels
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -33,10 +32,6 @@ public class LevelNode : MonoBehaviour
         if (isCompleted)
         {
             Refresh();
-        }
-        if (prereq != null)
-        {
-            Debug.Log(prereq.levelName);
         }
         if ((levelName == "1-1") || ((prereq != null) && SaveManager.IsCompleted(prereq.levelName)))
         {
