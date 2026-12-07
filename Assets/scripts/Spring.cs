@@ -8,13 +8,16 @@ public class Spring : MonoBehaviour
     public float squashTime = 0.05f;
     public float stretchTime = 0.08f;
     public float settleTime = 0.1f;
+    public AudioClip launchSound;
 
     Vector3 baseScale;
     float timer = -1f;
+    AudioSource audioSource;
 
     void Awake()
     {
         baseScale = transform.localScale;
+        audioSource = GetComponent<AudioSource>();
     }
 
     void OnTriggerEnter2D(Collider2D other)
@@ -30,7 +33,7 @@ public class Spring : MonoBehaviour
         }
         Vector2 up = transform.up;
         Vector2 velocity = otherBody.linearVelocity;
-
+        audioSource.PlayOneShot(launchSound, 1f);
         Vector2 sideMovement = velocity - Vector2.Dot(velocity, up) * up;
         otherBody.linearVelocity = sideMovement + up * launchSpd;
 
