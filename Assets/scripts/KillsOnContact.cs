@@ -30,8 +30,8 @@ public class KillsOnContact : MonoBehaviour
         {
             return;
         }
-        // disable enemy that hits trap
-        if (other.TryGetComponent<Enemy>(out Enemy enemy))
+        // disable enemy that hits trap (must be during active simulation)
+        if (LevelManager.isRunning && other.TryGetComponent<Enemy>(out Enemy enemy))
         {
             enemy.Disable();
             return;
