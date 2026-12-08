@@ -8,6 +8,7 @@ public class LevelManager : MonoBehaviour
     SortedSet<Simulated> simulatedObjects;
     public GameObject winScreen;
     public GameObject loseScreen;
+    public GameObject objectSpawnUI;
     public static bool isRunning { get; private set; }
     public static bool hasWon = false;
     public static bool hasLost = false;
@@ -33,8 +34,13 @@ public class LevelManager : MonoBehaviour
         {
             simulatedObject.StartSimulation();
         }
-        isRunning = true;
 
+        if (objectSpawnUI != null)
+        {
+            objectSpawnUI.SetActive(false);
+        }
+
+        isRunning = true;
     }
 
     // Stop playing the level
@@ -53,6 +59,10 @@ public class LevelManager : MonoBehaviour
         if (loseScreen != null)
         {
             loseScreen.SetActive(false);
+        }
+        if (objectSpawnUI != null)
+        {
+            objectSpawnUI.SetActive(true);
         }
         isRunning = false;
         hasWon = false;

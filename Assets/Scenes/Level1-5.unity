@@ -846,6 +846,11 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 1513320853703935260, guid: 517cc1af5581519419d702cecba4fd4b, type: 3}
   m_PrefabInstance: {fileID: 548639811}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &548639814 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2152130346565369348, guid: 517cc1af5581519419d702cecba4fd4b, type: 3}
+  m_PrefabInstance: {fileID: 548639811}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &619394800
 GameObject:
   m_ObjectHideFlags: 0
@@ -1355,6 +1360,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LevelManager
   winScreen: {fileID: 548639812}
   loseScreen: {fileID: 548639813}
+  objectSpawnUI: {fileID: 548639814}
   levelName: 1-5
 --- !u!1001 &1754316331
 PrefabInstance:

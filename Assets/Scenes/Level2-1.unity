@@ -860,6 +860,10 @@ PrefabInstance:
       propertyPath: itemSpawn
       value: 
       objectReference: {fileID: 6339397390799985071, guid: f8b5453bf71184faf8a3f3b745f3d4da, type: 3}
+    - target: {fileID: 3112066720094687497, guid: 517cc1af5581519419d702cecba4fd4b, type: 3}
+      propertyPath: spawnedObjectName
+      value: Spike
+      objectReference: {fileID: 0}
     - target: {fileID: 4323203813229454623, guid: 517cc1af5581519419d702cecba4fd4b, type: 3}
       propertyPath: m_Name
       value: Canvas
@@ -965,6 +969,11 @@ GameObject:
 --- !u!1 &1389163988 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1513320853703935260, guid: 517cc1af5581519419d702cecba4fd4b, type: 3}
+  m_PrefabInstance: {fileID: 1389163986}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &1389163989 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2152130346565369348, guid: 517cc1af5581519419d702cecba4fd4b, type: 3}
   m_PrefabInstance: {fileID: 1389163986}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1441033071
@@ -1111,6 +1120,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LevelManager
   winScreen: {fileID: 1389163987}
   loseScreen: {fileID: 1389163988}
+  objectSpawnUI: {fileID: 1389163989}
   levelName: 2-1
 --- !u!1001 &1913240190
 PrefabInstance:
