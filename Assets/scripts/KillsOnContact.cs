@@ -13,6 +13,11 @@ public class KillsOnContact : MonoBehaviour
         lvlManager = FindAnyObjectByType<LevelManager>();
     }
 
+    void Start()
+    {
+
+    }
+
     void OnTriggerEnter2D(Collider2D other)
     {
         processCollision(other);

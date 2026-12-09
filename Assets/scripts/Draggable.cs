@@ -68,7 +68,7 @@ public class Draggable : MonoBehaviour
             if (lastFrameSetSelected != Time.frameCount)
             {
                 lastFrameSetSelected = Time.frameCount;
-                SetSelected();
+                SetSelectedFromMouse();
             }
 
             // If I am being clicked on, save offset between mouse pointer and object coordinates
@@ -100,7 +100,10 @@ public class Draggable : MonoBehaviour
         {
             rigidbody.MovePosition((Vector2)spotToMoveNext);
             shouldMoveRigidBody = false;
-            overlay.transform.position = rigidbody.position + overlayOffset;
+            if (overlay != null)
+            {
+                overlay.transform.position = rigidbody.position + overlayOffset;
+            }
         }
     }
 
@@ -158,11 +161,11 @@ public class Draggable : MonoBehaviour
     }
 
     // select 1 board based on mouse coordinates
-    static protected void SetSelected()
+    static protected void SetSelectedFromMouse()
     {
         Physics2D.SyncTransforms();
         Collider2D[] hits = Physics2D.OverlapPointAll(GetMouseCoordinates());
-        bool reselectedSameObject = false;
+        bool hitCurrentlySelectedObject = false;
         // Iterate all the collideres
         for (int i = 0; i < hits.Length; i++)
         {
@@ -171,21 +174,27 @@ public class Draggable : MonoBehaviour
             {
                 if (newSelection == currentlySelected)
                 {
-                    reselectedSameObject = true;
+                    hitCurrentlySelectedObject = true;
                     continue;
                 }
-                ClearSelected();
-                currentlySelected = newSelection;
-                currentlySelected.UpdateColor(true);
-                currentlySelected.OnJustSelected();
+                SetSelected(newSelection);
                 return;
             }
         }
         // If clicking nothing draggable, including the currently selected object, deselect
-        if (!reselectedSameObject)
+        if (!hitCurrentlySelectedObject)
         {
             ClearSelected();
         }
+    }
+
+    // set the selected draggable to the given draggable
+    static protected void SetSelected(Draggable newSelection)
+    {
+        ClearSelected();
+        currentlySelected = newSelection;
+        currentlySelected.UpdateColor(true);
+        currentlySelected.OnJustSelected();
     }
 
     // clear the selected draggable
