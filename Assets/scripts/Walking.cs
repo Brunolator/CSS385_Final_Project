@@ -10,6 +10,8 @@ public class Walking : PhysicsSimulated
     public LayerMask groundLayer;
     private float maxSpeedToWalk; // Max speed for which walking force should be applied
     private float speedModifier = 8.5f; // Controls both horsepower and direction
+    private SpriteRenderer sprite;
+    protected Color originalColor;
     bool isCurrentlyWalking = true;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -17,6 +19,11 @@ public class Walking : PhysicsSimulated
     {
         base.Awake();
         maxSpeedToWalk = speed;
+        sprite = GetComponentInChildren<SpriteRenderer>();
+        if (sprite != null)
+        {
+            originalColor = sprite.color;
+        }
     }
 
     // Update is called once per frame
@@ -44,6 +51,10 @@ public class Walking : PhysicsSimulated
     public override void StopSimulation()
     {
         base.StopSimulation();
+        if (sprite != null)
+        {
+            sprite.color = originalColor;
+        }
     }
 
     public override void OnLevelGoalMet()
@@ -56,6 +67,16 @@ public class Walking : PhysicsSimulated
     {
         base.OnLevelFailed();
         isCurrentlyWalking = false;
+    }
+
+    public void OnDead()
+    {
+        if (!isInSimulation)
+        {
+            return;
+        }
+        isCurrentlyWalking = false;
+        sprite.color = Color.red;
     }
 
     public bool isFalling()

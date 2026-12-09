@@ -142,9 +142,10 @@ public class StandardPest : Enemy
             // calculate distance to object
             transform.position += (Vector3)(direction * hit.distance);
 
-            if (hit.collider.GetComponentInParent<Walking>() != null)
+            Walking walking = hit.collider.GetComponentInParent<Walking>();
+            if (walking != null)
             {
-                lvlManager.OnGoalFailed();
+                KillWalking(walking);
             }
             StartRecovering();
             return;

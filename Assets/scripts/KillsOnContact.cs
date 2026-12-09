@@ -50,6 +50,7 @@ public class KillsOnContact : Simulated
         if (other.TryGetComponent<Walking>(out Walking walking))
         {
             triggered = true;
+            walking.OnDead();
             // set level to failed until simulation ends
             lvlManager.OnGoalFailed();
         }
