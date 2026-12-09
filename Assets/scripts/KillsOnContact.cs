@@ -1,26 +1,37 @@
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
-public class KillsOnContact : MonoBehaviour
+public class KillsOnContact : Simulated
 {
+    private Collider2D myTrigger;
     LevelManager lvlManager;
     bool triggered;
     HashSet<Collider2D> exceptions;
 
-    void Awake()
+    protected override void Awake()
     {
         exceptions = new HashSet<Collider2D>();
         lvlManager = FindAnyObjectByType<LevelManager>();
+        myTrigger = GetComponents<Collider2D>().FirstOrDefault(c => c.isTrigger);
+    }
+
+    public override void StartSimulation()
+    {
+        base.StartSimulation();
+
+        // Get collisions on first frame of simulation
+        List<Collider2D> alreadyColliders = new List<Collider2D>();
+        myTrigger.Overlap(alreadyColliders);
+        foreach (Collider2D collider in alreadyColliders)
+        {
+            processCollision(collider);
+        }
     }
 
     void OnTriggerEnter2D(Collider2D other)
     {
         processCollision(other);
-    }
-
-    private void OnCollisionEnter2D(Collision2D collision)
-    {
-        processCollision(collision.collider);
     }
 
     private void processCollision(Collider2D other)
@@ -39,6 +50,7 @@ public class KillsOnContact : MonoBehaviour
         if (other.TryGetComponent<Walking>(out Walking walking))
         {
             triggered = true;
+            walking.OnDead();
             // set level to failed until simulation ends
             lvlManager.OnGoalFailed();
         }

@@ -48,6 +48,12 @@ public class Enemy : Simulated
         }
     }
 
+    protected void KillWalking(Walking walking)
+    {
+        walking.OnDead();
+        lvlManager.OnGoalFailed();
+    }
+
     // Returns any walking objects in the given detection range
     // return walking script attached to the player (used to help find parent later)
     protected Walking FindPlayerInRange()

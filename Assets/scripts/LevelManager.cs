@@ -27,6 +27,8 @@ public class LevelManager : MonoBehaviour
     // Start playing the level
     public void StartSimulation()
     {
+        isRunning = true;
+
         // Re-get all simulated objects in scene, then start them
         Simulated[] simulatedObjectArray = Object.FindObjectsByType<Simulated>();
         simulatedObjects = new SortedSet<Simulated>(simulatedObjectArray);
@@ -39,8 +41,6 @@ public class LevelManager : MonoBehaviour
         {
             objectSpawnUI.SetActive(false);
         }
-
-        isRunning = true;
     }
 
     // Stop playing the level

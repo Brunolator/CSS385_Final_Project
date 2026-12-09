@@ -121,9 +121,10 @@ public class FootCrusher : Enemy
 
             transform.position += Vector3.down * hit.distance;
             // if collider is a walking object (character), stomp down
-            if (hit.collider.GetComponentInParent<Walking>() != null)
+            Walking walking = hit.collider.GetComponentInParent<Walking>();
+            if (walking != null)
             {
-                lvlManager.OnGoalFailed();
+                KillWalking(walking);
             }
             StartResting();
             return;

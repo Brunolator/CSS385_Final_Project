@@ -45,11 +45,17 @@ TagManager:
   - name: LevelObject
     uniqueID: 3774471195
     locked: 0
+  - name: Spring
+    uniqueID: 3120452669
+    locked: 0
   - name: ThrowingProjectile
     uniqueID: 3896473891
     locked: 0
   - name: Anchor
     uniqueID: 3134182031
+    locked: 0
+  - name: Overlay
+    uniqueID: 2912666719
     locked: 0
   m_RenderingLayers:
   - Default

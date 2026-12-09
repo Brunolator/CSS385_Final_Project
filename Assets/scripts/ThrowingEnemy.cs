@@ -11,7 +11,7 @@ public class ThrowingEnemy : Enemy
     float chargeTime = 3f;
     float maxThrowTime = 5f;
     GameObject projectileObj;
-    Collider2D projectileTrigger;
+    BoxCollider2D projectileTrigger;
     Projectile projectileScript;
     Walking targetedPlayer;
 
@@ -138,6 +138,7 @@ public class ThrowingEnemy : Enemy
         // Add the projectile's trigger
         projectileTrigger = projectileObj.AddComponent<BoxCollider2D>();
         projectileTrigger.isTrigger = true;
+        projectileTrigger.size = new Vector3(1.4f, 1.4f, 1.4f);
         // Make kill things on contact
         KillsOnContact projectileKillScript = projectileBody.AddComponent<KillsOnContact>();
         projectileKillScript.AddException(collider); // Make not kill myself
