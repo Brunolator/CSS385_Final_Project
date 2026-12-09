@@ -1,7 +1,10 @@
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
-public class Spring : MonoBehaviour
+public class Spring : Simulated
 {
+    private Collider2D myTrigger;
     public float launchSpd = 10f;
     public float squash = 0.4f;
     public float stretch = 0.25f;
@@ -14,13 +17,32 @@ public class Spring : MonoBehaviour
     float timer = -1f;
     AudioSource audioSource;
 
-    void Awake()
+    protected override void Awake()
     {
         baseScale = transform.localScale;
         audioSource = GetComponent<AudioSource>();
+        myTrigger = GetComponents<Collider2D>().FirstOrDefault(c => c.isTrigger);
+    }
+
+    public override void StartSimulation()
+    {
+        base.StartSimulation();
+
+        // Get collisions on first frame of simulation
+        List<Collider2D> alreadyColliders = new List<Collider2D>();
+        myTrigger.Overlap(alreadyColliders);
+        foreach (Collider2D collider in alreadyColliders)
+        {
+            processCollision(collider);
+        }
     }
 
     void OnTriggerEnter2D(Collider2D other)
+    {
+        processCollision(other);
+    }
+
+    private void processCollision(Collider2D other)
     {
         Rigidbody2D otherBody = other.attachedRigidbody;
         if (otherBody == null)
