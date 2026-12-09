@@ -31,9 +31,9 @@ public class Spring : MonoBehaviour
         {
             return;
         }
+        audioSource.PlayOneShot(launchSound, 1f);
         Vector2 up = transform.up;
         Vector2 velocity = otherBody.linearVelocity;
-        audioSource.PlayOneShot(launchSound, 1f);
         Vector2 sideMovement = velocity - Vector2.Dot(velocity, up) * up;
         otherBody.linearVelocity = sideMovement + up * launchSpd;
 
