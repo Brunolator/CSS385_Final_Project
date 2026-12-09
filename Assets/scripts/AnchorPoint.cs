@@ -7,19 +7,11 @@ using UnityEngine;
 public class AnchorPoint : PhysicsSimulated
 {
     Collider2D attachedTo;
-    // Filters out objects when detecting collisions
-    ContactFilter2D contactFilter;
     HingeJoint2D attachmentJoint;
 
     protected override void Awake()
     {
         base.Awake();
-
-        contactFilter = new ContactFilter2D
-        {
-            // Do not try to anchor to triggers
-            useTriggers = false
-        };
 
         // Set inertia
         GetComponent<Rigidbody2D>().inertia = 0.001f;
@@ -69,18 +61,23 @@ public class AnchorPoint : PhysicsSimulated
     private void TryAttachAnchor()
     {
         List<Collider2D> rawHits = new List<Collider2D>();
-        Physics2D.OverlapCollider(myCollider, contactFilter, rawHits);
-        // Remove all colliders from hits that are rope segments for ropes I am the collider to
+        Physics2D.OverlapCollider(myCollider, rawHits);
+
+        // Only keep the colliders the rope should actually attach to
         List<Collider2D> hits = new List<Collider2D>();
         for (int i = 0; i < rawHits.Count; i++)
         {
-            // If this anchor is part of a rope that contains the current segment, skip it
-            if (transform.parent != null && transform.parent.TryGetComponent<PowerLine>(out PowerLine powerLine))
+            // If the current hit is a trigger, only keep it if it's another anchor
+            if (rawHits[i].isTrigger && !rawHits[i].TryGetComponent<AnchorPoint>(out AnchorPoint otherAnchor))
             {
-                if (powerLine.GetRope().ContainsSegment(rawHits[i]))
-                {
-                    continue;
-                }
+                continue;
+            }
+
+            // If the current hit is a segment contained in this rope, skip it
+            if (transform.parent != null && transform.parent.TryGetComponent<PowerLine>(out PowerLine powerLine)
+                && powerLine.GetRope().ContainsSegment(rawHits[i]))
+            {
+                continue;
             }
             hits.Add(rawHits[i]);
         }

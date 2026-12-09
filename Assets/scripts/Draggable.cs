@@ -44,6 +44,7 @@ public class Draggable : MonoBehaviour
         if (overlayPrefab != null)
         {
             overlay = Instantiate(overlayPrefab, Vector3.zero, Quaternion.identity);
+            overlay.transform.position = rigidbody.position + overlayOffset;
             overlay.SetActive(false);
         }
     }
