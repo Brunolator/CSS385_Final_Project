@@ -106,6 +106,7 @@ public class TrayItem : MonoBehaviour
         }
         remaining = amount;
         numberText.text = remaining.ToString();
+        button.interactable = unlimited || remaining > 0;
     }
 
     private void CreateNameText()
