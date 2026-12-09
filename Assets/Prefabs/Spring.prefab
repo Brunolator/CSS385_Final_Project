@@ -230,6 +230,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Rotatable
   selectColor: {r: 1, g: 0, b: 1, a: 1}
+  overlayPrefab: {fileID: 1442472934660675264, guid: 8d135d9e52dc94d4db50b1d95788fd53, type: 3}
   tiltSpd: 90
   maxTilt: 45
 --- !u!114 &249021866598156956

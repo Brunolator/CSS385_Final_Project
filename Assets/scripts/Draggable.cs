@@ -5,12 +5,15 @@ using UnityEngine.InputSystem;
 public class Draggable : MonoBehaviour
 {
     public Color selectColor;
+    [SerializeField] protected GameObject overlayPrefab;
+    protected GameObject overlay;
     protected Rigidbody2D rigidbody;
     private TrayItem whoSpawnedMe;
     private SpriteRenderer spriteRenderer;
     private Color defaultColor;
     protected static Draggable currentlySelected; // One selected draggable at a time
     private static int lastFrameSetSelected = -1;
+    private Vector2 overlayOffset = new Vector2(0, -1);
     Vector3 clickOffset; // Offset of mouse click and object coordinates
     Vector3 spotToMoveNext; // Stores the location to move to
     bool shouldMoveRigidBody;
@@ -26,6 +29,7 @@ public class Draggable : MonoBehaviour
             rigidbody.bodyType = RigidbodyType2D.Kinematic;
         }
 
+        // Initialize movement variables
         spotToMoveNext = rigidbody.transform.position;
         shouldMoveRigidBody = false;
 
@@ -34,6 +38,13 @@ public class Draggable : MonoBehaviour
         if (spriteRenderer != null)
         {
             defaultColor = spriteRenderer.color;
+        }
+
+        // Create the overlay
+        if (overlayPrefab != null)
+        {
+            overlay = Instantiate(overlayPrefab, Vector3.zero, Quaternion.identity);
+            overlay.SetActive(false);
         }
     }
 
@@ -60,7 +71,7 @@ public class Draggable : MonoBehaviour
             }
 
             // If I am being clicked on, save offset between mouse pointer and object coordinates
-            if (this == currentlySelected)
+            if (IsSelected())
             {
                 clickOffset = transform.position - mouseCoord;
             }
@@ -75,7 +86,7 @@ public class Draggable : MonoBehaviour
         }
 
         // if dragging is active and left click is being held, change board positions
-        if (this == currentlySelected && Mouse.current.leftButton.isPressed)
+        if (IsSelected() && Mouse.current.leftButton.isPressed)
         {
             Move(mouseCoord + clickOffset);
         }
@@ -88,6 +99,7 @@ public class Draggable : MonoBehaviour
         {
             rigidbody.MovePosition((Vector2)spotToMoveNext);
             shouldMoveRigidBody = false;
+            overlay.transform.position = rigidbody.position + overlayOffset;
         }
     }
 
@@ -95,6 +107,21 @@ public class Draggable : MonoBehaviour
     {
         spotToMoveNext = destination;
         shouldMoveRigidBody = true;
+    }
+
+    protected virtual void OnJustSelected()
+    {
+        if (overlay != null)
+        {
+            overlay.SetActive(true);
+        }
+    }
+    protected virtual void OnNoLongerSelected()
+    {
+        if (overlay != null)
+        {
+            overlay.SetActive(false);
+        }
     }
 
     // Updates the color based on the given value of selected
@@ -118,15 +145,15 @@ public class Draggable : MonoBehaviour
         return this == currentlySelected;
     }
 
+    public void SetWhoSpawnedMe(TrayItem spawner)
+    {
+        whoSpawnedMe = spawner;
+    }
+
     // Returns whether the currently selected draggable is actively being dragged
     public static bool SomethingIsBeingDragged()
     {
         return currentlySelected != null && currentlySelected.IsBeingDragged();
-    }
-
-    public void SetWhoSpawnedMe(TrayItem spawner)
-    {
-        whoSpawnedMe = spawner;
     }
 
     // select 1 board based on mouse coordinates
@@ -134,27 +161,41 @@ public class Draggable : MonoBehaviour
     {
         Physics2D.SyncTransforms();
         Collider2D[] hits = Physics2D.OverlapPointAll(GetMouseCoordinates());
-        ClearSelected();
+        bool reselectedSameObject = false;
         // Iterate all the collideres
         for (int i = 0; i < hits.Length; i++)
         {
-            // If the collider is a draggable, choose that one as selected
-            if (hits[i].TryGetComponent<Draggable>(out Draggable draggable))
+            // If the collider is a draggable that isn't already selected, choose that one as selected
+            if (hits[i].TryGetComponent<Draggable>(out Draggable newSelection))
             {
-                currentlySelected = draggable;
+                if (newSelection == currentlySelected)
+                {
+                    reselectedSameObject = true;
+                    continue;
+                }
+                ClearSelected();
+                currentlySelected = newSelection;
                 currentlySelected.UpdateColor(true);
+                currentlySelected.OnJustSelected();
                 return;
             }
         }
+        // If clicking nothing draggable, including the currently selected object, deselect
+        if (!reselectedSameObject)
+        {
+            ClearSelected();
+        }
     }
 
-    // clear the selected color
+    // clear the selected draggable
     static protected void ClearSelected()
     {
-        if (currentlySelected != null)
+        if (currentlySelected == null)
         {
-            currentlySelected.UpdateColor(false);
+            return;
         }
+        currentlySelected.UpdateColor(false);
+        currentlySelected.OnNoLongerSelected();
         currentlySelected = null;
     }
 

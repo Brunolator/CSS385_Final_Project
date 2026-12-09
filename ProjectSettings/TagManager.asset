@@ -51,6 +51,9 @@ TagManager:
   - name: Anchor
     uniqueID: 3134182031
     locked: 0
+  - name: Overlay
+    uniqueID: 2912666719
+    locked: 0
   m_RenderingLayers:
   - Default
   m_MigratedRenderPipelines: []
