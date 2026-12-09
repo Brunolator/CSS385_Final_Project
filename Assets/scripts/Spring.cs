@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class Spring : MonoBehaviour
 {
-    public float launchSpd = 12f;
+    public float launchSpd = 10f;
     public float squash = 0.4f;
     public float stretch = 0.25f;
     public float squashTime = 0.05f;
@@ -31,11 +31,25 @@ public class Spring : MonoBehaviour
         {
             return;
         }
-        audioSource.PlayOneShot(launchSound, 1f);
-        Vector2 up = transform.up;
-        Vector2 velocity = otherBody.linearVelocity;
-        Vector2 sideMovement = velocity - Vector2.Dot(velocity, up) * up;
-        otherBody.linearVelocity = sideMovement + up * launchSpd;
+
+        // Ignore collisions with whatever touched it
+        Physics2D.IgnoreCollision(GetComponent<Collider2D>(), other, true);
+        audioSource.PlayOneShot(launchSound, 1f); // Play sound
+
+        // Launch whoever touched it
+        float springAngle = (transform.localRotation.eulerAngles.z + 90) % 360;
+        float angleRadians = springAngle * Mathf.Deg2Rad;
+        Vector2 direction = new Vector2(Mathf.Cos(angleRadians), Mathf.Sin(angleRadians));
+
+        // Also factor in current velocity
+        Vector2 sideMovement = new Vector2(otherBody.linearVelocityX, 0f);
+
+        // Decrease launch speed for more rotated angles
+        float effectiveLaunchSpeed = launchSpd * (1 - Mathf.Abs(springAngle - 90) / (45 * 5f));
+
+        Vector2 newVelocity = sideMovement + direction * effectiveLaunchSpeed;
+        newVelocity.x = Mathf.Min(Mathf.Max(newVelocity.x, -5f), 5f); // Limit horizontal velocity
+        otherBody.linearVelocity = newVelocity;
 
         timer = 0f;
     }
