@@ -8,8 +8,8 @@ public class ThrowingEnemy : Enemy
     Vector3 startPosition;
     float timeStartedCharging = 0;
     float timeLastThrownProjectile = -1;
-    float chargeTime = 3f;
-    float maxThrowTime = 5f;
+    float chargeTime = 2f;
+    float maxThrowTime = 4f;
     GameObject projectileObj;
     BoxCollider2D projectileTrigger;
     Projectile projectileScript;
