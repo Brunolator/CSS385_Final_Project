@@ -828,6 +828,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1951910806469538018, guid: 517cc1af5581519419d702cecba4fd4b, type: 3}
+      propertyPath: m_Name
+      value: SpikeSpawner
+      objectReference: {fileID: 0}
     - target: {fileID: 2890294586826238294, guid: 517cc1af5581519419d702cecba4fd4b, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0

@@ -83,6 +83,7 @@ public class Draggable : MonoBehaviour
         {
             // Even if there are other draggables in the root, only this one needs to call OnSpawnedObjectDeleted
             whoSpawnedMe.OnSpawnedObjectDeleted();
+            Destroy(overlay);
             Destroy(transform.root.gameObject);
         }
 
