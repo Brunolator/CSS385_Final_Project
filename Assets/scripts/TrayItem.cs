@@ -11,7 +11,9 @@ public class TrayItem : MonoBehaviour
     public GameObject itemSpawn;
     public Transform spawnPoint;
     public string spawnedObjectName;
+    public AudioClip sfx;
     public int max = 3; // negative values mean unlimited
+    AudioSource source;
     bool unlimited;
     private static Sprite numberCircleSprite;
     private float numberCircleSize = 40f;
@@ -40,6 +42,8 @@ public class TrayItem : MonoBehaviour
         }
         // initialize button
         button = GetComponent<Button>();
+        // initialize audio source from parent
+        source = GetComponent<AudioSource>();
         // make sure button spawns in board when clicked
         button.onClick.AddListener(Spawn);
         // make sure button is interactable
@@ -69,6 +73,8 @@ public class TrayItem : MonoBehaviour
         {
             return;
         }
+        
+        source.PlayOneShot(sfx, 1f);
 
         // Spawn the new object with an offset baseed on number created
         Vector3 currentSpawnOffset = (numObjectsCreated % 5) * spawnOffset;
