@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.EventSystems;
 
 // saves the overworld level status
 public class LevelNode : MonoBehaviour
@@ -28,6 +29,11 @@ public class LevelNode : MonoBehaviour
     // Toggles level as complete and updates flag sprites
     void OnMouseDown()
     {
+        // prevents loading in a level if pause menu is open
+        if (PauseMenu.paused || (EventSystem.current != null && EventSystem.current.IsPointerOverGameObject()))
+        {
+            return;
+        }
         // skip if level is already completed
         if (isCompleted)
         {
@@ -51,12 +57,14 @@ public class LevelNode : MonoBehaviour
             notClearFlag.SetActive(false);
             clearFlag.SetActive(false);
         }
+        // level is unlocked and not completed
         else if (!isCompleted)
         {
             lockedFlag.SetActive(false);
             notClearFlag.SetActive(true);
             clearFlag.SetActive(false);
         }
+        // level is completed
         else
         {
             lockedFlag.SetActive(false);
