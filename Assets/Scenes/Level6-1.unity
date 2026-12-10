@@ -2225,7 +2225,7 @@ MonoBehaviour:
   winScreen: {fileID: 1245955755}
   loseScreen: {fileID: 2104437848}
   objectSpawnUI: {fileID: 4762029896639296786}
-  levelName: Template
+  levelName: 6-1
 --- !u!1 &1712106985
 GameObject:
   m_ObjectHideFlags: 0
