@@ -109,6 +109,18 @@ public class Draggable : MonoBehaviour
 
     protected virtual void Move(Vector3 destination)
     {
+        // Do not move beyond the camera bounds
+        Camera cam = Camera.main;
+        float halfCamHeight = cam.orthographicSize;
+        float halfCamWidth = halfCamHeight * cam.aspect;
+        float minX = cam.transform.position.x - halfCamWidth + transform.localScale.x / 4;
+        float maxX = cam.transform.position.x + halfCamWidth - transform.localScale.x / 4;
+        float minY = cam.transform.position.y - halfCamHeight + transform.localScale.y / 4;
+        float maxY = cam.transform.position.y + halfCamHeight - +transform.localScale.y / 4;
+        destination.x = Mathf.Min(Mathf.Max(destination.x, minX), maxX);
+        destination.y = Mathf.Min(Mathf.Max(destination.y, minY), maxY);
+
+        // Perform the movement
         spotToMoveNext = destination;
         shouldMoveRigidBody = true;
     }

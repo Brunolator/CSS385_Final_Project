@@ -355,7 +355,7 @@ SpriteRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
-  m_Color: {r: 0.44654083, g: 0.44654083, b: 0.44654083, a: 1}
+  m_Color: {r: 0.8679245, g: 0.5756327, b: 0.23199224, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -1164,7 +1164,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4754682329157340674, guid: 517cc1af5581519419d702cecba4fd4b, type: 3}
       propertyPath: biome
-      value: 1
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 7036080303486217992, guid: 517cc1af5581519419d702cecba4fd4b, type: 3}
       propertyPath: m_AnchorMax.y
@@ -1562,7 +1562,7 @@ SpriteRenderer:
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: 7482667652216324306, guid: 311925a002f4447b3a28927169b83ea6, type: 3}
-  m_Color: {r: 0.44654083, g: 0.44654083, b: 0.44654083, a: 1}
+  m_Color: {r: 0.8679245, g: 0.5756327, b: 0.23199224, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
