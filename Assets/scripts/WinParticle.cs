@@ -4,11 +4,14 @@ using UnityEngine;
 [RequireComponent(typeof(ParticleSystem))]
 public class WinParticle : Simulated
 {
+    public AudioClip sfx;
     ParticleSystem particles;
+    AudioSource source;
 
     protected override void Awake()
     {
         base.Awake();
+        source = GetComponent<AudioSource>();
         particles = GetComponent<ParticleSystem>();
         particles.Stop();
     }
@@ -23,5 +26,6 @@ public class WinParticle : Simulated
     {
         base.OnLevelGoalMet();
         particles.Play();
+        source.PlayOneShot(sfx, 1f);
     }
 }
