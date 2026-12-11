@@ -3,6 +3,7 @@ using UnityEngine;
 
 public class ThrowingEnemy : Enemy
 {
+    public Sprite projectileSprite;
     enum State { Idle, Charging, Throwing, Retrieving, Unarmed };
     State currentState = State.Idle;
     Vector3 startPosition;
@@ -117,13 +118,17 @@ public class ThrowingEnemy : Enemy
 
         // Make the sprite
         SpriteRenderer spriteRenderer = projectileObj.AddComponent<SpriteRenderer>();
-        Sprite whiteSquare = Sprite.Create(
-            Texture2D.whiteTexture,
-            new Rect(0, 0, Texture2D.whiteTexture.width, Texture2D.whiteTexture.height),
-            new Vector2(0.5f, 0.5f), Texture2D.whiteTexture.width
-        );
-        spriteRenderer.sprite = whiteSquare;
-        spriteRenderer.color = new Color(0.8f, 0.3f, 0.1f, 1f);
+        if (projectileSprite == null)
+        {
+            projectileSprite = Sprite.Create(
+                Texture2D.whiteTexture,
+                new Rect(0, 0, Texture2D.whiteTexture.width, Texture2D.whiteTexture.height),
+                new Vector2(0.5f, 0.5f), Texture2D.whiteTexture.width
+            );
+            spriteRenderer.color = new Color(0.8f, 0.3f, 0.1f, 1f);
+        }
+        spriteRenderer.sprite = projectileSprite;
+
         spriteRenderer.sortingLayerName = "ThrowingProjectile";
         spriteRenderer.material = new Material(Shader.Find("Universal Render Pipeline/2D/Sprite-Unlit-Default"));
 

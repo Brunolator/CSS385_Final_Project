@@ -182,3 +182,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ThrowingEnemy
   detectRange: 12
   detectHeight: 8
+  projectileSprite: {fileID: -742369657402290131, guid: 596eb058857b68b4bb7daf38f4443dff, type: 3}
