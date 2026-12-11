@@ -12,6 +12,7 @@ public class TrayItem : MonoBehaviour
     public string spawnedObjectName;
     public AudioClip sfx;
     public int max = 3; // negative values mean unlimited
+    public Vector2 spawnViewport = new Vector2(0.5f, 0.6f);   // 0-1 across and up the screen
     AudioSource source;
     bool unlimited;
     private static Sprite numberCircleSprite;
@@ -66,6 +67,7 @@ public class TrayItem : MonoBehaviour
 
     void Spawn()
     {
+        Debug.Log("Tray clicked. isRunning=" + LevelManager.isRunning + ", remaining=" + remaining);
         // skip if level running spawn limit has been reached
         if (LevelManager.isRunning || (!unlimited && remaining <= 0))
         {
@@ -73,11 +75,13 @@ public class TrayItem : MonoBehaviour
         }
 
         source.PlayOneShot(sfx, 1f);
-
+        Debug.Log("itemSpawn=" + itemSpawn + ", spawnPoint=" + spawnPoint);
         // Spawn the new object with an offset baseed on number created
         Vector3 currentSpawnOffset = (numObjectsCreated % 5) * spawnOffset;
-        GameObject spawned = Instantiate(itemSpawn, spawnPoint.position + currentSpawnOffset, spawnPoint.rotation);
-
+       Vector3 spawnPos = Camera.main.ViewportToWorldPoint(new Vector3(spawnViewport.x, spawnViewport.y, 0f));
+        spawnPos.z = 0f;
+        GameObject spawned = Instantiate(itemSpawn, spawnPos + currentSpawnOffset, Quaternion.identity);
+        Debug.Log("Spawned at " + spawned.transform.position);
         // Find all draggable objects in the spawned object, and tell them who they were spawned by
         Draggable[] draggables = spawned.GetComponentsInChildren<Draggable>();
         foreach (Draggable draggable in draggables)
@@ -91,6 +95,7 @@ public class TrayItem : MonoBehaviour
             SetRemaining(remaining - 1);
             button.interactable = unlimited || remaining > 0;
         }
+        Debug.Log("Tray clicked. remaining=" + remaining + ", paused=" + PauseMenu.paused);
         numObjectsCreated++;
     }
 
