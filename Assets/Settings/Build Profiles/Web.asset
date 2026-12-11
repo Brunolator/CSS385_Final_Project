@@ -23,6 +23,9 @@ MonoBehaviour:
   m_OverrideGlobalSceneList: 1
   m_Scenes:
   - m_enabled: 1
+    m_path: Assets/Scenes/MainMenu.unity
+    m_guid: 6530527d52faa45ebaf9372ad633067d
+  - m_enabled: 1
     m_path: Assets/Scenes/LevelSelect.unity
     m_guid: ffebcd54873cf1945ac0f04c47fe7ff9
   - m_enabled: 1
@@ -55,12 +58,9 @@ MonoBehaviour:
   - m_enabled: 1
     m_path: Assets/Scenes/Level6-1.unity
     m_guid: 44e6d66d537ad7b498f876c540556c93
-  - m_enabled: 1
+  - m_enabled: 0
     m_path: Assets/Scenes/LevelTemplate.unity
     m_guid: 55c256ce993272f45badaad0845a2f4c
-  - m_enabled: 1
-    m_path: Assets/Scenes/MainMenu.unity
-    m_guid: 6530527d52faa45ebaf9372ad633067d
   m_HasScriptingDefines: 0
   m_ScriptingDefines: []
   m_PlayerSettingsYaml:
