@@ -1,5 +1,4 @@
 // A rope between 2 given anchors (set with SetAnchors) that has physics in simulation
-using NUnit.Framework;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -94,8 +93,12 @@ public class Rope : Simulated
     {
         base.StartSimulation();
 
+        // Cannot start without both anchors
+        if (startAnchor == null || endAnchor == null)
+        {
+            return;
+        }
         // Create the physical rope
-        Assert.IsTrue(startAnchor != null && endAnchor != null);
         RecalculateRopePosition();
         lineRenderer.positionCount = segmentCount + 2;
 
@@ -120,7 +123,10 @@ public class Rope : Simulated
     // Get the points that the rope segments will take
     public void RecalculateRopePosition()
     {
-        Assert.IsTrue(startAnchor != null && endAnchor != null);
+        if (startAnchor == null || endAnchor == null)
+        {
+            return;
+        }
         ClearRope();
         // Update segment count
         segmentCount = Mathf.Max(1, Mathf.RoundToInt(GetParabolaLength(sagAmount) * segmentsPerUnit));

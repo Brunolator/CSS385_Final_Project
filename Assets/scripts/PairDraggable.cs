@@ -1,6 +1,5 @@
 // Two draggables that cannot be dragged too far apart from each other
 // They must be under the same parent object in Unity
-using NUnit.Framework;
 using UnityEngine;
 
 public class PairDraggable : Draggable
@@ -12,11 +11,13 @@ public class PairDraggable : Draggable
     {
         base.Awake();
 
-        // Get the other PairDraggable game object
-        Assert.IsNotNull(transform.parent, "PairDraggable requires a parent object with a second PairDraggable");
+        // Get the other PairDraggable game object from the same parent
         PairDraggable[] allPairDraggables = transform.parent.GetComponentsInChildren<PairDraggable>();
-        Assert.IsTrue(allPairDraggables.Length == 2 && (allPairDraggables[0] == this || allPairDraggables[1] == this),
-            "There must be exactly 2 PairDraggable anchors per power line");
+        if (allPairDraggables.Length != 2)
+        {
+            // There must be exactly 2 PairDraggable anchors per power line
+            return;
+        }
         if (allPairDraggables[0] == this)
         {
             other = allPairDraggables[1].gameObject;
