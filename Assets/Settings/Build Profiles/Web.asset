@@ -20,8 +20,52 @@ MonoBehaviour:
     rid: 6049946430807212111
   m_ActivePlatformGuid: 
   m_AdditionalPlatformBuildSettings: []
+<<<<<<< HEAD
+  m_OverrideGlobalSceneList: 1
+  m_Scenes:
+  - m_enabled: 1
+    m_path: Assets/Scenes/MainMenu.unity
+    m_guid: 6530527d52faa45ebaf9372ad633067d
+  - m_enabled: 1
+    m_path: Assets/Scenes/LevelSelect.unity
+    m_guid: ffebcd54873cf1945ac0f04c47fe7ff9
+  - m_enabled: 1
+    m_path: Assets/Scenes/Instructions.unity
+    m_guid: 189bed20259f9474d84a7e35a027f8af
+  - m_enabled: 1
+    m_path: Assets/Scenes/Level1-1.unity
+    m_guid: 8c9cfa26abfee488c85f1582747f6a02
+  - m_enabled: 1
+    m_path: Assets/Scenes/Level1-2.unity
+    m_guid: c1b5193e9fc0440428d10579258b02a9
+  - m_enabled: 1
+    m_path: Assets/Scenes/Level1-3.unity
+    m_guid: 472c1798710ee0e428da4de4514d1025
+  - m_enabled: 1
+    m_path: Assets/Scenes/Level2-1.unity
+    m_guid: 8131bd74ee6764a24aacfafbe575bd30
+  - m_enabled: 1
+    m_path: Assets/Scenes/Level2-2.unity
+    m_guid: eae69c91995564000b55b895cef3dcfc
+  - m_enabled: 1
+    m_path: Assets/Scenes/Level3-1.unity
+    m_guid: fd25300b0df4c41f3b24a0318b4769ce
+  - m_enabled: 1
+    m_path: Assets/Scenes/Level4-1.unity
+    m_guid: 257ca507b105b1e4cbda22fe5936560c
+  - m_enabled: 1
+    m_path: Assets/Scenes/Level5-1.unity
+    m_guid: d790103047035f44898653c18382149e
+  - m_enabled: 1
+    m_path: Assets/Scenes/Level6-1.unity
+    m_guid: 44e6d66d537ad7b498f876c540556c93
+  - m_enabled: 0
+    m_path: Assets/Scenes/LevelTemplate.unity
+    m_guid: 55c256ce993272f45badaad0845a2f4c
+=======
   m_OverrideGlobalSceneList: 0
   m_Scenes: []
+>>>>>>> 3a2e17a0ee1701ddc4d8a8d15423d47c0f59ad99
   m_HasScriptingDefines: 0
   m_ScriptingDefines: []
   m_PlayerSettingsYaml:
