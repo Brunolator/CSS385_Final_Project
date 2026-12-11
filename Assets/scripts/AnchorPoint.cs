@@ -1,6 +1,5 @@
 // An anchor point that attaches to any hitbox it collides with, prioritizing physics-simulated ones,
 // and if no attachments, falls
-using NUnit.Framework;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -26,7 +25,6 @@ public class AnchorPoint : PhysicsSimulated
     // Attach myself to the given collider
     private void Attach(Collider2D toAttachTo)
     {
-        Assert.NotNull(toAttachTo);
         attachedTo = toAttachTo;
         Detatch();
 

@@ -3,14 +3,16 @@ using UnityEngine;
 
 public class ThrowingEnemy : Enemy
 {
+    public Sprite projectileSprite;
     enum State { Idle, Charging, Throwing, Retrieving, Unarmed };
     State currentState = State.Idle;
     Vector3 startPosition;
     float timeStartedCharging = 0;
     float timeLastThrownProjectile = -1;
-    float chargeTime = 3f;
-    float maxThrowTime = 5f;
+    float chargeTime = 2f;
+    float maxThrowTime = 4f;
     GameObject projectileObj;
+    Collider2D projectileCollider;
     BoxCollider2D projectileTrigger;
     Projectile projectileScript;
     Walking targetedPlayer;
@@ -72,7 +74,6 @@ public class ThrowingEnemy : Enemy
             {
                 currentState = State.Charging;
                 timeStartedCharging = Time.time;
-                projectileScript.Teleport((Vector2)transform.position);
             }
         }
         else if (currentState == State.Charging)
@@ -84,6 +85,7 @@ public class ThrowingEnemy : Enemy
             {
                 currentState = State.Throwing;
                 timeLastThrownProjectile = Time.time;
+                Physics2D.IgnoreCollision(collider, projectileCollider, true);
                 projectileScript.LaunchTowardsObject(targetedPlayer.gameObject);
             }
         }
@@ -106,6 +108,7 @@ public class ThrowingEnemy : Enemy
             if (collider.IsTouching(projectileTrigger))
             {
                 currentState = State.Idle;
+                projectileScript.Teleport((Vector2)transform.position);
             }
         }
     }
@@ -117,19 +120,23 @@ public class ThrowingEnemy : Enemy
 
         // Make the sprite
         SpriteRenderer spriteRenderer = projectileObj.AddComponent<SpriteRenderer>();
-        Sprite whiteSquare = Sprite.Create(
-            Texture2D.whiteTexture,
-            new Rect(0, 0, Texture2D.whiteTexture.width, Texture2D.whiteTexture.height),
-            new Vector2(0.5f, 0.5f), Texture2D.whiteTexture.width
-        );
-        spriteRenderer.sprite = whiteSquare;
-        spriteRenderer.color = new Color(0.8f, 0.3f, 0.1f, 1f);
+        if (projectileSprite == null)
+        {
+            projectileSprite = Sprite.Create(
+                Texture2D.whiteTexture,
+                new Rect(0, 0, Texture2D.whiteTexture.width, Texture2D.whiteTexture.height),
+                new Vector2(0.5f, 0.5f), Texture2D.whiteTexture.width
+            );
+            spriteRenderer.color = new Color(0.8f, 0.3f, 0.1f, 1f);
+        }
+        spriteRenderer.sprite = projectileSprite;
+
         spriteRenderer.sortingLayerName = "ThrowingProjectile";
         spriteRenderer.material = new Material(Shader.Find("Universal Render Pipeline/2D/Sprite-Unlit-Default"));
 
         // Add physics components
         Rigidbody2D projectileBody = projectileObj.AddComponent<Rigidbody2D>();
-        Collider2D projectileCollider = projectileObj.AddComponent<BoxCollider2D>();
+        projectileCollider = projectileObj.AddComponent<BoxCollider2D>();
         // Disable collisions with my own projectile
         Physics2D.IgnoreCollision(collider, projectileCollider, true);
         // Make bouncy

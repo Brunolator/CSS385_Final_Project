@@ -1,7 +1,6 @@
 // A button that lets you spawn draggable objects into the level
 // Configurable maximum object count that displays the current number remaining
 // (negative maximum count means unlimited)
-using NUnit.Framework;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -29,7 +28,6 @@ public class TrayItem : MonoBehaviour
     static void OnGameStart()
     {
         numberCircleSprite = Resources.Load<Sprite>("number-circle");
-        Assert.NotNull(numberCircleSprite);
     }
 
     void Awake()
@@ -73,7 +71,7 @@ public class TrayItem : MonoBehaviour
         {
             return;
         }
-        
+
         source.PlayOneShot(sfx, 1f);
 
         // Spawn the new object with an offset baseed on number created
