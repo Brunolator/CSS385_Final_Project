@@ -12,6 +12,7 @@ public class ThrowingEnemy : Enemy
     float chargeTime = 2f;
     float maxThrowTime = 4f;
     GameObject projectileObj;
+    Collider2D projectileCollider;
     BoxCollider2D projectileTrigger;
     Projectile projectileScript;
     Walking targetedPlayer;
@@ -73,7 +74,6 @@ public class ThrowingEnemy : Enemy
             {
                 currentState = State.Charging;
                 timeStartedCharging = Time.time;
-                projectileScript.Teleport((Vector2)transform.position);
             }
         }
         else if (currentState == State.Charging)
@@ -85,6 +85,7 @@ public class ThrowingEnemy : Enemy
             {
                 currentState = State.Throwing;
                 timeLastThrownProjectile = Time.time;
+                Physics2D.IgnoreCollision(collider, projectileCollider, true);
                 projectileScript.LaunchTowardsObject(targetedPlayer.gameObject);
             }
         }
@@ -107,6 +108,7 @@ public class ThrowingEnemy : Enemy
             if (collider.IsTouching(projectileTrigger))
             {
                 currentState = State.Idle;
+                projectileScript.Teleport((Vector2)transform.position);
             }
         }
     }
@@ -134,7 +136,7 @@ public class ThrowingEnemy : Enemy
 
         // Add physics components
         Rigidbody2D projectileBody = projectileObj.AddComponent<Rigidbody2D>();
-        Collider2D projectileCollider = projectileObj.AddComponent<BoxCollider2D>();
+        projectileCollider = projectileObj.AddComponent<BoxCollider2D>();
         // Disable collisions with my own projectile
         Physics2D.IgnoreCollision(collider, projectileCollider, true);
         // Make bouncy
