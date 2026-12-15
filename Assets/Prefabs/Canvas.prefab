@@ -309,6 +309,7 @@ MonoBehaviour:
   spawnedObjectName: Spring
   sfx: {fileID: 8300000, guid: 9ed4212f224034187afb1e8dde8fe432, type: 3}
   max: 2
+  spawnViewport: {x: 0.5, y: 0.6}
 --- !u!82 &4662258403382953056
 AudioSource:
   m_ObjectHideFlags: 0
@@ -545,6 +546,7 @@ MonoBehaviour:
   spawnedObjectName: Board
   sfx: {fileID: 8300000, guid: 9ed4212f224034187afb1e8dde8fe432, type: 3}
   max: 3
+  spawnViewport: {x: 0.5, y: 0.6}
 --- !u!82 &105296142635734461
 AudioSource:
   m_ObjectHideFlags: 0
@@ -951,6 +953,7 @@ MonoBehaviour:
   spawnedObjectName: Power Line
   sfx: {fileID: 8300000, guid: 9ed4212f224034187afb1e8dde8fe432, type: 3}
   max: 3
+  spawnViewport: {x: 0.5, y: 0.6}
 --- !u!82 &6150630982342568629
 AudioSource:
   m_ObjectHideFlags: 0
@@ -2273,19 +2276,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5499183229882033354, guid: 32f6544b9e2dd4ef4a3010f57e0c2a66, type: 3}
       propertyPath: m_AnchorMax.x
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5499183229882033354, guid: 32f6544b9e2dd4ef4a3010f57e0c2a66, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5499183229882033354, guid: 32f6544b9e2dd4ef4a3010f57e0c2a66, type: 3}
       propertyPath: m_AnchorMin.x
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5499183229882033354, guid: 32f6544b9e2dd4ef4a3010f57e0c2a66, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5499183229882033354, guid: 32f6544b9e2dd4ef4a3010f57e0c2a66, type: 3}
       propertyPath: m_SizeDelta.x
@@ -2325,11 +2328,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5499183229882033354, guid: 32f6544b9e2dd4ef4a3010f57e0c2a66, type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 960
+      value: -960
       objectReference: {fileID: 0}
     - target: {fileID: 5499183229882033354, guid: 32f6544b9e2dd4ef4a3010f57e0c2a66, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 540
+      value: -540
       objectReference: {fileID: 0}
     - target: {fileID: 5499183229882033354, guid: 32f6544b9e2dd4ef4a3010f57e0c2a66, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x

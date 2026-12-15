@@ -731,6 +731,30 @@ PrefabInstance:
       propertyPath: m_fontStyle
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 2865984558861981918, guid: 517cc1af5581519419d702cecba4fd4b, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2865984558861981918, guid: 517cc1af5581519419d702cecba4fd4b, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2865984558861981918, guid: 517cc1af5581519419d702cecba4fd4b, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2865984558861981918, guid: 517cc1af5581519419d702cecba4fd4b, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2865984558861981918, guid: 517cc1af5581519419d702cecba4fd4b, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -960
+      objectReference: {fileID: 0}
+    - target: {fileID: 2865984558861981918, guid: 517cc1af5581519419d702cecba4fd4b, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -540
+      objectReference: {fileID: 0}
     - target: {fileID: 2890294586826238294, guid: 517cc1af5581519419d702cecba4fd4b, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
